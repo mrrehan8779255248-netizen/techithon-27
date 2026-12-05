@@ -1,55 +1,62 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Space_Grotesk, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
   subsets: ["latin"],
+  variable: "--font-space-grotesk",
   weight: ["500", "600", "700"],
+  display: "swap",
 });
 
-const plusJakarta = Plus_Jakarta_Sans({
-  variable: "--font-plus-jakarta",
+const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
+  variable: "--font-jakarta",
   weight: ["400", "500", "600", "700"],
+  display: "swap",
 });
 
 const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  variable: "--font-jetbrains-mono",
+  weight: ["400", "500", "600"],
+  display: "swap",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+export const viewport: Viewport = {
+  themeColor: "#FFFFFF",
+  width: "device-width",
+  initialScale: 1,
+};
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ??
+      process.env.NEXT_PUBLIC_APP_URL ??
+      "https://techithon-27.vercel.app"
+  ),
   title: {
-    default: "TECHITHON'27 | Atharva University Annual Technology Festival",
+    default: "TECHITHON'27 | Atharva University, Mumbai",
     template: "%s | TECHITHON'27",
   },
   description:
-    "Official technology festival platform of Atharva University, Mumbai. Where Innovation Meets Imagination — technical competitions, hackathons, robotics, interactive games, live leaderboards, and official results.",
+    "TECHITHON'27 — WHERE INNOVATION MEETS IMAGINATION. Official technology festival platform of Atharva University, Mumbai.",
   keywords: [
     "TECHITHON'27",
-    "TECHITHON 2027",
     "Atharva University",
-    "Mumbai Tech Fest",
-    "College Hackathon",
-    "Engineering Festival",
+    "Mumbai",
+    "Technology Festival",
+    "Hackathon",
+    "Robotics",
+    "AI Showcase",
   ],
   openGraph: {
-    title: "TECHITHON'27 — Where Innovation Meets Imagination",
+    title: "TECHITHON'27 | Atharva University, Mumbai",
     description:
-      "Annual Technology Festival organized by Atharva University, Mumbai. Explore events, register with Google OAuth 2.0, compete in challenges, and track live leaderboards.",
+      "WHERE INNOVATION MEETS IMAGINATION. Annual Technology Festival organized by Atharva University, Mumbai.",
     type: "website",
     locale: "en_IN",
     siteName: "TECHITHON'27",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "TECHITHON'27 | Atharva University, Mumbai",
-    description: "Where Innovation Meets Imagination. Explore technical events, games, and live leaderboards.",
   },
 };
 
@@ -61,9 +68,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`dark ${spaceGrotesk.variable} ${plusJakarta.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${spaceGrotesk.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="min-h-full flex flex-col bg-background text-foreground">
+      <body className="min-h-screen bg-[#FFFFFF] font-sans text-[#172554] antialiased">
         {children}
       </body>
     </html>

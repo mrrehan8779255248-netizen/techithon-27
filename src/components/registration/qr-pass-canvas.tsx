@@ -20,7 +20,7 @@ export function QrPassCanvas({
     QRCode.toDataURL(payload, {
       width: size * 2,
       margin: 1,
-      color: { dark: "#040814", light: "#FFFFFF" },
+      color: { dark: "#172554", light: "#FFFFFF" },
     }).then((url) => {
       if (active) setDataUrl(url);
     });
@@ -30,7 +30,7 @@ export function QrPassCanvas({
   }, [qrToken, size]);
 
   return (
-    <div className="inline-flex flex-col items-center rounded-xl border border-cyan-500/30 bg-white p-3">
+    <div className="inline-flex flex-col items-center rounded-xl border border-[#CBD5E1] bg-white p-3">
       {dataUrl ? (
         <img
           src={dataUrl}

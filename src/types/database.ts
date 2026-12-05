@@ -62,6 +62,62 @@ export type Database = {
           },
         ]
       }
+      attendance: {
+        Row: {
+          checked_in_at: string
+          checked_in_by: string | null
+          event_id: string
+          id: string
+          method: string
+          notes: string | null
+          participant_id: string
+          registration_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          checked_in_at?: string
+          checked_in_by?: string | null
+          event_id: string
+          id?: string
+          method?: string
+          notes?: string | null
+          participant_id: string
+          registration_id: string
+        }
+        Update: {
+          checked_in_at?: string
+          checked_in_by?: string | null
+          event_id?: string
+          id?: string
+          method?: string
+          notes?: string | null
+          participant_id?: string
+          registration_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "attendance_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: false
+            referencedRelation: "events"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "attendance_participant_id_fkey"
+            columns: ["participant_id"]
+            isOneToOne: false
+            referencedRelation: "participants"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "attendance_registration_id_fkey"
+            columns: ["registration_id"]
+            isOneToOne: true
+            referencedRelation: "registrations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       audit_logs: {
         Row: {
           action: string
@@ -850,6 +906,55 @@ export type Database = {
         }
         Relationships: []
       }
+      registration_members: {
+        Row: {
+          created_at: string
+          id: string
+          member_email: string | null
+          member_mobile: string | null
+          member_name: string
+          participant_id: string | null
+          registration_id: string
+          role: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          member_email?: string | null
+          member_mobile?: string | null
+          member_name: string
+          participant_id?: string | null
+          registration_id: string
+          role?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          member_email?: string | null
+          member_mobile?: string | null
+          member_name?: string
+          participant_id?: string | null
+          registration_id?: string
+          role?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "registration_members_participant_id_fkey"
+            columns: ["participant_id"]
+            isOneToOne: false
+            referencedRelation: "participants"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "registration_members_registration_id_fkey"
+            columns: ["registration_id"]
+            isOneToOne: false
+            referencedRelation: "registrations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       registrations: {
         Row: {
           checked_in_at: string | null
@@ -857,6 +962,7 @@ export type Database = {
           created_at: string
           custom_answers: NonNullable<Json>
           event_id: string
+          event_registration_code: string
           id: string
           notes: string | null
           participant_id: string
@@ -875,6 +981,7 @@ export type Database = {
           created_at?: string
           custom_answers?: NonNullable<Json>
           event_id: string
+          event_registration_code?: string
           id?: string
           notes?: string | null
           participant_id: string
@@ -892,6 +999,7 @@ export type Database = {
           created_at?: string
           custom_answers?: NonNullable<Json>
           event_id?: string
+          event_registration_code?: string
           id?: string
           notes?: string | null
           participant_id?: string

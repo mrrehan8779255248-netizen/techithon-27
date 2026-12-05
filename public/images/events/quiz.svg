@@ -1,23 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#040814"/>
-      <stop offset="100%" stop-color="#0C1838"/>
-    </linearGradient>
-    <linearGradient id="ac" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#06B6D4"/>
-      <stop offset="100%" stop-color="#8B5CF6"/>
-    </linearGradient>
-  </defs>
-  <rect width="800" height="450" fill="url(#bg)"/>
-  <g opacity="0.14" stroke="#8B5CF6" stroke-width="1">
+  <rect width="800" height="450" fill="#F8FAFC"/>
+  <g stroke="#E5E7EB" stroke-width="1">
     <path d="M0 90H800M0 180H800M0 270H800M0 360H800M160 0V450M320 0V450M480 0V450M640 0V450"/>
   </g>
-  <circle cx="620" cy="160" r="170" fill="#06B6D4" opacity="0.16"/>
-  <circle cx="210" cy="310" r="140" fill="#8B5CF6" opacity="0.12"/>
-  <rect x="56" y="56" width="120" height="120" rx="24" fill="#09142E" stroke="url(#ac)" stroke-width="2.5"/>
-  <text x="116" y="128" text-anchor="middle" fill="url(#ac)" font-family="monospace" font-size="34" font-weight="700">Q&amp;A</text>
-  <text x="56" y="265" fill="#94A3B8" font-family="monospace" font-size="18" letter-spacing="4">TECHITHON 27 // TRACK</text>
-  <text x="56" y="322" fill="#F8FAFC" font-family="sans-serif" font-size="42" font-weight="700">QUANTUM QUIZ BOWL</text>
-  <rect x="56" y="356" width="180" height="4" rx="2" fill="url(#ac)"/>
+  <rect x="48" y="48" width="704" height="354" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="80" y="84" width="88" height="88" rx="8" fill="#172554"/>
+  <text x="124" y="139" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="30" font-weight="700">QZ</text>
+  <rect x="556" y="84" width="164" height="32" rx="4" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="638" y="105" text-anchor="middle" fill="#64748B" font-family="monospace" font-size="12" font-weight="600">TECHITHON &apos;27</text>
+  <text x="80" y="252" fill="#64748B" font-family="monospace" font-size="14" letter-spacing="3">QUIZ & SYSTEM TRIVIA</text>
+  <text x="80" y="306" fill="#172554" font-family="sans-serif" font-size="40" font-weight="700">TECH OLYMPIAD</text>
+  <line x1="80" y1="336" x2="260" y2="336" stroke="#172554" stroke-width="3"/>
+  <line x1="272" y1="336" x2="720" y2="336" stroke="#E5E7EB" stroke-width="1.5"/>
 </svg>

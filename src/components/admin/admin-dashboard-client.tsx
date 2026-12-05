@@ -440,7 +440,7 @@ export function AdminDashboardClient({
   return (
     <div className="space-y-6">
       {/* Top Role Bar + Nav */}
-      <div className="glass-panel rounded-2xl p-4 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+      <div className="minimal-card bg-[#FFFFFF] rounded-2xl p-4 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex flex-wrap gap-1.5">
           {navTabs.map((t) => (
             <button
@@ -449,8 +449,8 @@ export function AdminDashboardClient({
               onClick={() => setTab(t.id)}
               className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-semibold transition cursor-pointer ${
                 tab === t.id
-                  ? "bg-gradient-to-r from-blue-600 to-cyan-500 text-white"
-                  : "text-slate-300 hover:bg-white/5"
+                  ? "bg-[#172554] text-white"
+                  : "text-[#475569] hover:bg-[#F8FAFC]"
               }`}
             >
               <t.icon className="size-3.5" />
@@ -464,7 +464,7 @@ export function AdminDashboardClient({
             <Badge
               key={r}
               variant="outline"
-              className="border-violet-400/40 bg-violet-500/15 text-violet-200 font-mono text-[10px] uppercase"
+              className="border-[#CBD5E1] bg-[#F8FAFC] text-[#172554] font-mono text-[10px] uppercase"
             >
               <ShieldCheck className="mr-1 size-3" />
               {r}
@@ -474,7 +474,7 @@ export function AdminDashboardClient({
       </div>
 
       {feedback && (
-        <div className="rounded-xl border border-cyan-500/40 bg-cyan-500/10 px-4 py-3 text-xs text-cyan-200">
+        <div className="rounded-xl border border-[#172554] bg-[#F8FAFC] px-4 py-3 text-xs text-[#172554]">
           {feedback}
         </div>
       )}
@@ -483,43 +483,43 @@ export function AdminDashboardClient({
       {tab === "overview" && (
         <div className="space-y-6">
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="glass-panel rounded-xl p-5">
-              <p className="text-xs text-slate-400">Total Participants</p>
-              <p className="mt-1 font-mono text-3xl font-bold text-white">
+            <div className="minimal-card bg-[#FFFFFF] rounded-xl p-5">
+              <p className="text-xs text-[#64748B]">Total Participants</p>
+              <p className="mt-1 font-mono text-3xl font-bold text-[#172554]">
                 {stats.totalParticipants}
               </p>
             </div>
-            <div className="glass-panel rounded-xl p-5">
-              <p className="text-xs text-slate-400">Confirmed / Pending</p>
-              <p className="mt-1 font-mono text-3xl font-bold text-emerald-400">
+            <div className="minimal-card bg-[#FFFFFF] rounded-xl p-5">
+              <p className="text-xs text-[#64748B]">Confirmed / Pending</p>
+              <p className="mt-1 font-mono text-3xl font-bold text-[#047857]">
                 {stats.confirmedRegistrations}{" "}
-                <span className="text-base text-amber-300">
+                <span className="text-base text-[#B45309]">
                   / {stats.pendingRegistrations}
                 </span>
               </p>
             </div>
-            <div className="glass-panel rounded-xl p-5">
-              <p className="text-xs text-slate-400">Events / Team Regs</p>
-              <p className="mt-1 font-mono text-3xl font-bold text-cyan-400">
+            <div className="minimal-card bg-[#FFFFFF] rounded-xl p-5">
+              <p className="text-xs text-[#64748B]">Events / Team Regs</p>
+              <p className="mt-1 font-mono text-3xl font-bold text-[#172554]">
                 {events.length}{" "}
-                <span className="text-base text-slate-400">
+                <span className="text-base text-[#64748B]">
                   / {stats.teamRegistrations} teams
                 </span>
               </p>
             </div>
-            <div className="glass-panel rounded-xl p-5">
-              <p className="text-xs text-slate-400">Games / Published Winners</p>
-              <p className="mt-1 font-mono text-3xl font-bold text-violet-300">
+            <div className="minimal-card bg-[#FFFFFF] rounded-xl p-5">
+              <p className="text-xs text-[#64748B]">Games / Published Winners</p>
+              <p className="mt-1 font-mono text-3xl font-bold text-[#172554]">
                 {stats.gameAttempts}{" "}
-                <span className="text-base text-amber-300">
+                <span className="text-base text-[#B45309]">
                   / {winners.filter((w) => w.status === "published").length}
                 </span>
               </p>
             </div>
           </div>
 
-          <div className="glass-panel rounded-2xl p-6 space-y-4">
-            <h2 className="font-heading text-lg font-bold text-white">
+          <div className="minimal-card bg-[#FFFFFF] rounded-2xl p-6 space-y-4">
+            <h2 className="font-heading text-lg font-bold text-[#172554]">
               Event-Wise Registration Capacity
             </h2>
             <div className="space-y-3">
@@ -528,12 +528,12 @@ export function AdminDashboardClient({
                 return (
                   <div key={ev.id} className="space-y-1">
                     <div className="flex justify-between text-xs">
-                      <span className="text-slate-200 font-medium">{ev.title}</span>
-                      <span className="font-mono text-cyan-300">
+                      <span className="text-[#172554] font-medium">{ev.title}</span>
+                      <span className="font-mono text-[#172554]">
                         {ev.registered_count} / {ev.capacity}
                       </span>
                     </div>
-                    <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-900">
+                    <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#F8FAFC]">
                       <div
                         className="h-full rounded-full bg-gradient-to-r from-blue-600 to-cyan-400"
                         style={{ width: `${Math.max(4, pct)}%` }}
@@ -549,22 +549,22 @@ export function AdminDashboardClient({
 
       {/* PARTICIPANTS */}
       {tab === "participants" && (
-        <div className="glass-panel rounded-2xl p-6 space-y-5">
+        <div className="minimal-card bg-[#FFFFFF] rounded-2xl p-6 space-y-5">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-wrap gap-3 flex-1">
               <div className="relative flex-1 min-w-[220px] max-w-sm">
-                <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-400" />
+                <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[#64748B]" />
                 <Input
                   value={regSearch}
                   onChange={(e) => setRegSearch(e.target.value)}
                   placeholder="Search TECH27 ID, name, email, event..."
-                  className="pl-9 bg-[#040814] border-white/15"
+                  className="pl-9 bg-[#FFFFFF] border-[#CBD5E1]"
                 />
               </div>
               <select
                 value={regStatusFilter}
                 onChange={(e) => setRegStatusFilter(e.target.value)}
-                className="h-10 rounded-lg border border-white/15 bg-[#040814] px-3 text-xs text-white"
+                className="h-10 rounded-lg border border-[#CBD5E1] bg-[#FFFFFF] px-3 text-xs text-[#172554]"
               >
                 <option value="all">All Statuses</option>
                 <option value="pending">Pending</option>
@@ -576,7 +576,7 @@ export function AdminDashboardClient({
             </div>
             <a
               href="/api/admin/registrations?format=csv"
-              className="inline-flex h-10 items-center gap-2 rounded-lg border border-cyan-500/35 bg-cyan-500/10 px-4 text-xs font-semibold text-cyan-300"
+              className="inline-flex h-10 items-center gap-2 rounded-lg border border-[#CBD5E1] bg-[#F8FAFC] px-4 text-xs font-semibold text-[#172554]"
             >
               <Download className="size-3.5" />
               Export CSV
@@ -585,7 +585,7 @@ export function AdminDashboardClient({
 
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-white/10 text-slate-400 font-mono uppercase">
+              <thead className="border-b border-[#E5E7EB] text-[#64748B] font-mono uppercase">
                 <tr>
                   <th className="py-3 pr-4">TECH27 ID</th>
                   <th className="py-3 pr-4">Participant</th>
@@ -594,20 +594,20 @@ export function AdminDashboardClient({
                   <th className="py-3 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/10">
+              <tbody className="divide-y divide-[#E5E7EB]">
                 {filteredRegistrations.map((r) => (
                   <tr key={r.id}>
-                    <td className="py-3 pr-4 font-mono text-cyan-300">
+                    <td className="py-3 pr-4 font-mono text-[#172554]">
                       {r.participant?.registration_code}
                     </td>
                     <td className="py-3 pr-4">
-                      <p className="font-semibold text-white">{r.participant?.full_name}</p>
-                      <p className="text-slate-400">{r.participant?.college}</p>
+                      <p className="font-semibold text-[#172554]">{r.participant?.full_name}</p>
+                      <p className="text-[#64748B]">{r.participant?.college}</p>
                     </td>
                     <td className="py-3 pr-4">
-                      <p className="text-white">{r.event?.title}</p>
+                      <p className="text-[#172554]">{r.event?.title}</p>
                       {r.team && (
-                        <p className="text-slate-400">
+                        <p className="text-[#64748B]">
                           {r.team.name} ({r.team.team_code})
                         </p>
                       )}
@@ -621,7 +621,7 @@ export function AdminDashboardClient({
                       <select
                         value={r.status}
                         onChange={(e) => updateRegStatus(r.id, e.target.value)}
-                        className="rounded-md border border-white/15 bg-[#040814] px-2 py-1 text-xs text-white"
+                        className="rounded-md border border-[#CBD5E1] bg-[#FFFFFF] px-2 py-1 text-xs text-[#172554]"
                       >
                         <option value="pending">Pending</option>
                         <option value="confirmed">Confirm</option>
@@ -634,7 +634,7 @@ export function AdminDashboardClient({
                 ))}
                 {filteredRegistrations.length === 0 && (
                   <tr>
-                    <td colSpan={5} className="py-8 text-center text-slate-400">
+                    <td colSpan={5} className="py-8 text-center text-[#64748B]">
                       No participant registrations found.
                     </td>
                   </tr>
@@ -648,19 +648,19 @@ export function AdminDashboardClient({
       {/* EVENTS */}
       {tab === "events" && (
         <div className="grid gap-6 lg:grid-cols-12">
-          <div className="lg:col-span-7 glass-panel rounded-2xl p-6 space-y-4">
-            <h2 className="font-heading text-lg font-bold text-white">
+          <div className="lg:col-span-7 minimal-card bg-[#FFFFFF] rounded-2xl p-6 space-y-4">
+            <h2 className="font-heading text-lg font-bold text-[#172554]">
               Manage Festival Events
             </h2>
             <div className="space-y-3">
               {events.map((ev) => (
                 <div
                   key={ev.id}
-                  className="flex flex-col justify-between gap-3 rounded-xl border border-white/10 bg-[#040814]/80 p-4 sm:flex-row sm:items-center"
+                  className="flex flex-col justify-between gap-3 rounded-xl border border-[#E5E7EB] bg-[#F8FAFC] p-4 sm:flex-row sm:items-center"
                 >
                   <div>
-                    <p className="font-heading font-semibold text-white">{ev.title}</p>
-                    <p className="text-xs text-slate-400">
+                    <p className="font-heading font-semibold text-[#172554]">{ev.title}</p>
+                    <p className="text-xs text-[#64748B]">
                       {ev.event_date} · {ev.registered_count}/{ev.capacity} seats · {ev.venue}
                     </p>
                   </div>
@@ -671,8 +671,8 @@ export function AdminDashboardClient({
                     onClick={() => toggleEventOpen(ev.id, !ev.is_registration_open)}
                     className={`cursor-pointer ${
                       ev.is_registration_open
-                        ? "border-emerald-500/40 text-emerald-300"
-                        : "border-amber-500/40 text-amber-300"
+                        ? "border-[#6EE7B7] text-[#047857]"
+                        : "border-[#FCD34D] text-[#B45309]"
                     }`}
                   >
                     {ev.is_registration_open ? "Open (Click to Close)" : "Closed (Click to Open)"}
@@ -682,48 +682,48 @@ export function AdminDashboardClient({
             </div>
           </div>
 
-          <form onSubmit={createEvent} className="lg:col-span-5 glass-panel rounded-2xl p-6 space-y-4">
-            <h2 className="font-heading text-lg font-bold text-white">Create New Event</h2>
+          <form onSubmit={createEvent} className="lg:col-span-5 minimal-card bg-[#FFFFFF] rounded-2xl p-6 space-y-4">
+            <h2 className="font-heading text-lg font-bold text-[#172554]">Create New Event</h2>
             <div className="space-y-2">
               <Label>Title</Label>
-              <Input required value={evTitle} onChange={(e) => setEvTitle(e.target.value)} className="bg-[#040814]" />
+              <Input required value={evTitle} onChange={(e) => setEvTitle(e.target.value)} className="bg-[#FFFFFF]" />
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-2">
                 <Label>Slug</Label>
-                <Input value={evSlug} onChange={(e) => setEvSlug(e.target.value)} placeholder="auto-from-title" className="bg-[#040814]" />
+                <Input value={evSlug} onChange={(e) => setEvSlug(e.target.value)} placeholder="auto-from-title" className="bg-[#FFFFFF]" />
               </div>
               <div className="space-y-2">
                 <Label>Category</Label>
-                <select value={evCat} onChange={(e) => setEvCat(e.target.value)} className="h-9 w-full rounded-lg border border-white/15 bg-[#040814] px-2 text-xs text-white">
+                <select value={evCat} onChange={(e) => setEvCat(e.target.value)} className="h-9 w-full rounded-lg border border-[#CBD5E1] bg-[#FFFFFF] px-2 text-xs text-[#172554]">
                   {categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
                 </select>
               </div>
             </div>
             <div className="space-y-2">
               <Label>Short Description</Label>
-              <Input required value={evShort} onChange={(e) => setEvShort(e.target.value)} className="bg-[#040814]" />
+              <Input required value={evShort} onChange={(e) => setEvShort(e.target.value)} className="bg-[#FFFFFF]" />
             </div>
             <div className="space-y-2">
               <Label>Full Description</Label>
-              <Textarea required rows={3} value={evDesc} onChange={(e) => setEvDesc(e.target.value)} className="bg-[#040814]" />
+              <Textarea required rows={3} value={evDesc} onChange={(e) => setEvDesc(e.target.value)} className="bg-[#FFFFFF]" />
             </div>
             <div className="space-y-2">
               <Label>Rules</Label>
-              <Textarea required rows={2} value={evRules} onChange={(e) => setEvRules(e.target.value)} className="bg-[#040814]" />
+              <Textarea required rows={2} value={evRules} onChange={(e) => setEvRules(e.target.value)} className="bg-[#FFFFFF]" />
             </div>
             <div className="grid grid-cols-3 gap-2">
               <div className="space-y-1">
                 <Label>Date</Label>
-                <Input type="date" value={evDate} onChange={(e) => setEvDate(e.target.value)} className="bg-[#040814]" />
+                <Input type="date" value={evDate} onChange={(e) => setEvDate(e.target.value)} className="bg-[#FFFFFF]" />
               </div>
               <div className="space-y-1">
                 <Label>Capacity</Label>
-                <Input type="number" value={evCap} onChange={(e) => setEvCap(e.target.value)} className="bg-[#040814]" />
+                <Input type="number" value={evCap} onChange={(e) => setEvCap(e.target.value)} className="bg-[#FFFFFF]" />
               </div>
               <div className="space-y-1">
                 <Label>Mode</Label>
-                <select value={evMode} onChange={(e) => setEvMode(e.target.value as "individual" | "team" | "both")} className="h-9 w-full rounded-lg border border-white/15 bg-[#040814] px-2 text-xs text-white">
+                <select value={evMode} onChange={(e) => setEvMode(e.target.value as "individual" | "team" | "both")} className="h-9 w-full rounded-lg border border-[#CBD5E1] bg-[#FFFFFF] px-2 text-xs text-[#172554]">
                   <option value="both">Both</option>
                   <option value="individual">Solo</option>
                   <option value="team">Team</option>
@@ -732,9 +732,9 @@ export function AdminDashboardClient({
             </div>
             <div className="space-y-2">
               <Label>Venue</Label>
-              <Input required value={evVenue} onChange={(e) => setEvVenue(e.target.value)} className="bg-[#040814]" />
+              <Input required value={evVenue} onChange={(e) => setEvVenue(e.target.value)} className="bg-[#FFFFFF]" />
             </div>
-            <Button type="submit" className="w-full bg-gradient-to-r from-blue-600 to-cyan-500 text-white cursor-pointer">
+            <Button type="submit" className="w-full bg-[#172554] text-white cursor-pointer">
               Create Event
             </Button>
           </form>
@@ -744,18 +744,18 @@ export function AdminDashboardClient({
       {/* WINNERS */}
       {tab === "winners" && (
         <div className="grid gap-6 lg:grid-cols-12">
-          <form onSubmit={createWinner} className="lg:col-span-5 glass-panel rounded-2xl p-6 space-y-4">
-            <h2 className="font-heading text-lg font-bold text-white">Add Competition Winner</h2>
+          <form onSubmit={createWinner} className="lg:col-span-5 minimal-card bg-[#FFFFFF] rounded-2xl p-6 space-y-4">
+            <h2 className="font-heading text-lg font-bold text-[#172554]">Add Competition Winner</h2>
             <div className="space-y-2">
               <Label>Event</Label>
-              <select value={winEventId} onChange={(e) => setWinEventId(e.target.value)} className="h-10 w-full rounded-lg border border-white/15 bg-[#040814] px-3 text-xs text-white">
+              <select value={winEventId} onChange={(e) => setWinEventId(e.target.value)} className="h-10 w-full rounded-lg border border-[#CBD5E1] bg-[#FFFFFF] px-3 text-xs text-[#172554]">
                 {events.map((ev) => <option key={ev.id} value={ev.id}>{ev.title}</option>)}
               </select>
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-2">
                 <Label>Position</Label>
-                <select value={winPosition} onChange={(e) => setWinPosition(Number(e.target.value) as 1 | 2 | 3)} className="h-10 w-full rounded-lg border border-white/15 bg-[#040814] px-3 text-xs text-white">
+                <select value={winPosition} onChange={(e) => setWinPosition(Number(e.target.value) as 1 | 2 | 3)} className="h-10 w-full rounded-lg border border-[#CBD5E1] bg-[#FFFFFF] px-3 text-xs text-[#172554]">
                   <option value={1}>1st Place</option>
                   <option value={2}>2nd Place</option>
                   <option value={3}>3rd Place</option>
@@ -763,7 +763,7 @@ export function AdminDashboardClient({
               </div>
               <div className="space-y-2">
                 <Label>Approval Status</Label>
-                <select value={winStatus} onChange={(e) => setWinStatus(e.target.value as "provisional" | "published")} className="h-10 w-full rounded-lg border border-white/15 bg-[#040814] px-3 text-xs text-white">
+                <select value={winStatus} onChange={(e) => setWinStatus(e.target.value as "provisional" | "published")} className="h-10 w-full rounded-lg border border-[#CBD5E1] bg-[#FFFFFF] px-3 text-xs text-[#172554]">
                   <option value="provisional">Provisional (Draft)</option>
                   <option value="published">Published (Official)</option>
                 </select>
@@ -771,55 +771,55 @@ export function AdminDashboardClient({
             </div>
             <div className="space-y-2">
               <Label>Winning Participant / Team Name</Label>
-              <Input required value={winName} onChange={(e) => setWinName(e.target.value)} className="bg-[#040814]" />
+              <Input required value={winName} onChange={(e) => setWinName(e.target.value)} className="bg-[#FFFFFF]" />
             </div>
             <div className="space-y-2">
               <Label>Member Names (comma-separated)</Label>
-              <Input value={winMembers} onChange={(e) => setWinMembers(e.target.value)} placeholder="Aarav, Diya, Kabir" className="bg-[#040814]" />
+              <Input value={winMembers} onChange={(e) => setWinMembers(e.target.value)} placeholder="Aarav, Diya, Kabir" className="bg-[#FFFFFF]" />
             </div>
             <div className="space-y-2">
               <Label>Prize / Achievement Title</Label>
-              <Input required value={winPrize} onChange={(e) => setWinPrize(e.target.value)} placeholder="Winner Trophy + Certificate" className="bg-[#040814]" />
+              <Input required value={winPrize} onChange={(e) => setWinPrize(e.target.value)} placeholder="Winner Trophy + Certificate" className="bg-[#FFFFFF]" />
             </div>
             <div className="space-y-2">
               <Label>Official Announcement Note</Label>
-              <Textarea rows={2} value={winNote} onChange={(e) => setWinNote(e.target.value)} className="bg-[#040814]" />
+              <Textarea rows={2} value={winNote} onChange={(e) => setWinNote(e.target.value)} className="bg-[#FFFFFF]" />
             </div>
-            <Button type="submit" className="w-full bg-gradient-to-r from-blue-600 to-cyan-500 text-white cursor-pointer">
+            <Button type="submit" className="w-full bg-[#172554] text-white cursor-pointer">
               Save Winner Entry
             </Button>
           </form>
 
-          <div className="lg:col-span-7 glass-panel rounded-2xl p-6 space-y-4">
-            <h2 className="font-heading text-lg font-bold text-white">
+          <div className="lg:col-span-7 minimal-card bg-[#FFFFFF] rounded-2xl p-6 space-y-4">
+            <h2 className="font-heading text-lg font-bold text-[#172554]">
               Results Verification &amp; Publishing
             </h2>
             {winners.length === 0 ? (
-              <p className="text-sm text-slate-400">No winner records yet.</p>
+              <p className="text-sm text-[#64748B]">No winner records yet.</p>
             ) : (
               <div className="space-y-3">
                 {winners.map((w) => (
                   <div
                     key={w.id}
-                    className="flex flex-col justify-between gap-3 rounded-xl border border-white/10 bg-[#040814]/80 p-4 sm:flex-row sm:items-center"
+                    className="flex flex-col justify-between gap-3 rounded-xl border border-[#E5E7EB] bg-[#F8FAFC] p-4 sm:flex-row sm:items-center"
                   >
                     <div>
                       <div className="flex items-center gap-2">
                         <Badge variant="outline" className="font-mono text-[10px]">
                           #{w.position}
                         </Badge>
-                        <p className="font-semibold text-white">{w.winner_display_name}</p>
+                        <p className="font-semibold text-[#172554]">{w.winner_display_name}</p>
                         <Badge
                           className={
                             w.status === "published"
-                              ? "bg-emerald-500/20 text-emerald-300"
-                              : "bg-amber-500/20 text-amber-300"
+                              ? "bg-[#ECFDF5] text-[#047857]"
+                              : "bg-[#FFFBEB] text-[#B45309]"
                           }
                         >
                           {w.status}
                         </Badge>
                       </div>
-                      <p className="text-xs text-slate-400">
+                      <p className="text-xs text-[#64748B]">
                         {w.event?.title} · {w.prize_title}
                       </p>
                     </div>
@@ -839,7 +839,7 @@ export function AdminDashboardClient({
                           size="sm"
                           variant="outline"
                           onClick={() => setWinnerStatus(w.id, "unpublished")}
-                          className="border-amber-400/40 text-amber-300 text-xs cursor-pointer"
+                          className="border-[#FCD34D] text-[#B45309] text-xs cursor-pointer"
                         >
                           Unpublish
                         </Button>
@@ -855,14 +855,14 @@ export function AdminDashboardClient({
 
       {/* GAMES */}
       {tab === "games" && (
-        <form onSubmit={addGameQuestion} className="glass-panel rounded-2xl p-6 max-w-2xl space-y-4">
-          <h2 className="font-heading text-lg font-bold text-white">
+        <form onSubmit={addGameQuestion} className="minimal-card bg-[#FFFFFF] rounded-2xl p-6 max-w-2xl space-y-4">
+          <h2 className="font-heading text-lg font-bold text-[#172554]">
             Add Game Challenge Question (Private Answer Key)
           </h2>
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-2">
               <Label>Game Module</Label>
-              <select value={qGameId} onChange={(e) => setQGameId(e.target.value)} className="h-10 w-full rounded-lg border border-white/15 bg-[#040814] px-3 text-xs text-white">
+              <select value={qGameId} onChange={(e) => setQGameId(e.target.value)} className="h-10 w-full rounded-lg border border-[#CBD5E1] bg-[#FFFFFF] px-3 text-xs text-[#172554]">
                 {games.filter((g) => g.game_type !== "memory").map((g) => (
                   <option key={g.id} value={g.id}>{g.title}</option>
                 ))}
@@ -870,22 +870,22 @@ export function AdminDashboardClient({
             </div>
             <div className="space-y-2">
               <Label>Points</Label>
-              <Input type="number" value={qPoints} onChange={(e) => setQPoints(e.target.value)} className="bg-[#040814]" />
+              <Input type="number" value={qPoints} onChange={(e) => setQPoints(e.target.value)} className="bg-[#FFFFFF]" />
             </div>
           </div>
           <div className="space-y-2">
             <Label>Question Prompt</Label>
-            <Textarea required rows={3} value={qPrompt} onChange={(e) => setQPrompt(e.target.value)} className="bg-[#040814]" />
+            <Textarea required rows={3} value={qPrompt} onChange={(e) => setQPrompt(e.target.value)} className="bg-[#FFFFFF]" />
           </div>
           <div className="space-y-2">
             <Label>Options (one per line)</Label>
-            <Textarea required rows={4} value={qOptions} onChange={(e) => setQOptions(e.target.value)} className="bg-[#040814] font-mono text-xs" />
+            <Textarea required rows={4} value={qOptions} onChange={(e) => setQOptions(e.target.value)} className="bg-[#FFFFFF] font-mono text-xs" />
           </div>
           <div className="space-y-2">
             <Label>Exact Correct Answer (stored in non-exposed private schema)</Label>
-            <Input required value={qAnswer} onChange={(e) => setQAnswer(e.target.value)} className="bg-[#040814]" />
+            <Input required value={qAnswer} onChange={(e) => setQAnswer(e.target.value)} className="bg-[#FFFFFF]" />
           </div>
-          <Button type="submit" className="bg-gradient-to-r from-blue-600 to-cyan-500 text-white cursor-pointer">
+          <Button type="submit" className="bg-[#172554] text-white cursor-pointer">
             Save Question
           </Button>
         </form>
@@ -894,14 +894,14 @@ export function AdminDashboardClient({
       {/* COMMS, SPONSORS, SETTINGS, INQUIRIES */}
       {tab === "comms" && (
         <div className="grid gap-6 lg:grid-cols-2">
-          <form onSubmit={publishAnnouncement} className="glass-panel rounded-2xl p-6 space-y-4">
-            <h2 className="font-heading text-lg font-bold text-white flex items-center gap-2">
-              <Bell className="size-4 text-cyan-400" />
+          <form onSubmit={publishAnnouncement} className="minimal-card bg-[#FFFFFF] rounded-2xl p-6 space-y-4">
+            <h2 className="font-heading text-lg font-bold text-[#172554] flex items-center gap-2">
+              <Bell className="size-4 text-[#172554]" />
               Publish Live Announcement
             </h2>
             <div className="grid grid-cols-2 gap-3">
-              <Input required placeholder="Announcement title" value={annTitle} onChange={(e) => setAnnTitle(e.target.value)} className="bg-[#040814]" />
-              <select value={annCategory} onChange={(e) => setAnnCategory(e.target.value as typeof annCategory)} className="h-9 rounded-lg border border-white/15 bg-[#040814] px-2 text-xs text-white">
+              <Input required placeholder="Announcement title" value={annTitle} onChange={(e) => setAnnTitle(e.target.value)} className="bg-[#FFFFFF]" />
+              <select value={annCategory} onChange={(e) => setAnnCategory(e.target.value as typeof annCategory)} className="h-9 rounded-lg border border-[#CBD5E1] bg-[#FFFFFF] px-2 text-xs text-[#172554]">
                 <option value="notice">Notice</option>
                 <option value="registration">Registration</option>
                 <option value="schedule">Schedule</option>
@@ -909,41 +909,41 @@ export function AdminDashboardClient({
                 <option value="winner">Winner</option>
               </select>
             </div>
-            <Textarea required rows={3} placeholder="Announcement details..." value={annContent} onChange={(e) => setAnnContent(e.target.value)} className="bg-[#040814]" />
-            <Button type="submit" className="bg-gradient-to-r from-blue-600 to-cyan-500 text-white cursor-pointer">
+            <Textarea required rows={3} placeholder="Announcement details..." value={annContent} onChange={(e) => setAnnContent(e.target.value)} className="bg-[#FFFFFF]" />
+            <Button type="submit" className="bg-[#172554] text-white cursor-pointer">
               Publish Announcement ({announcements.length} total)
             </Button>
           </form>
 
-          <form onSubmit={saveFestivalConfig} className="glass-panel rounded-2xl p-6 space-y-4">
-            <h2 className="font-heading text-lg font-bold text-white flex items-center gap-2">
-              <Settings className="size-4 text-cyan-400" />
+          <form onSubmit={saveFestivalConfig} className="minimal-card bg-[#FFFFFF] rounded-2xl p-6 space-y-4">
+            <h2 className="font-heading text-lg font-bold text-[#172554] flex items-center gap-2">
+              <Settings className="size-4 text-[#172554]" />
               Configure Festival Date &amp; Venue
             </h2>
             <div className="space-y-2">
               <Label>Date Display String</Label>
-              <Input value={festDateDisplay} onChange={(e) => setFestDateDisplay(e.target.value)} className="bg-[#040814]" />
+              <Input value={festDateDisplay} onChange={(e) => setFestDateDisplay(e.target.value)} className="bg-[#FFFFFF]" />
             </div>
             <div className="space-y-2">
               <Label>Countdown Target ISO (IST +05:30)</Label>
-              <Input value={festStartIso} onChange={(e) => setFestStartIso(e.target.value)} className="bg-[#040814] font-mono text-xs" />
+              <Input value={festStartIso} onChange={(e) => setFestStartIso(e.target.value)} className="bg-[#FFFFFF] font-mono text-xs" />
             </div>
             <div className="space-y-2">
               <Label>Campus Venue</Label>
-              <Input value={festVenue} onChange={(e) => setFestVenue(e.target.value)} className="bg-[#040814]" />
+              <Input value={festVenue} onChange={(e) => setFestVenue(e.target.value)} className="bg-[#FFFFFF]" />
             </div>
-            <Button type="submit" className="bg-gradient-to-r from-blue-600 to-cyan-500 text-white cursor-pointer">
+            <Button type="submit" className="bg-[#172554] text-white cursor-pointer">
               Save Festival Config
             </Button>
           </form>
 
-          <form onSubmit={addSponsor} className="glass-panel rounded-2xl p-6 space-y-4">
-            <h2 className="font-heading text-lg font-bold text-white">
+          <form onSubmit={addSponsor} className="minimal-card bg-[#FFFFFF] rounded-2xl p-6 space-y-4">
+            <h2 className="font-heading text-lg font-bold text-[#172554]">
               Add Sponsor / Partner ({sponsors.length} active)
             </h2>
             <div className="grid grid-cols-2 gap-3">
-              <Input required placeholder="Sponsor Name" value={sponsorName} onChange={(e) => setSponsorName(e.target.value)} className="bg-[#040814]" />
-              <select value={sponsorCat} onChange={(e) => setSponsorCat(e.target.value as typeof sponsorCat)} className="h-9 rounded-lg border border-white/15 bg-[#040814] px-2 text-xs text-white">
+              <Input required placeholder="Sponsor Name" value={sponsorName} onChange={(e) => setSponsorName(e.target.value)} className="bg-[#FFFFFF]" />
+              <select value={sponsorCat} onChange={(e) => setSponsorCat(e.target.value as typeof sponsorCat)} className="h-9 rounded-lg border border-[#CBD5E1] bg-[#FFFFFF] px-2 text-xs text-[#172554]">
                 <option value="Title">Title</option>
                 <option value="Platinum">Platinum</option>
                 <option value="Gold">Gold</option>
@@ -953,25 +953,25 @@ export function AdminDashboardClient({
                 <option value="Partner">Partner</option>
               </select>
             </div>
-            <Input placeholder="https://sponsor-website.com" value={sponsorUrl} onChange={(e) => setSponsorUrl(e.target.value)} className="bg-[#040814]" />
-            <Button type="submit" variant="outline" className="border-cyan-500/40 text-cyan-300 cursor-pointer">
+            <Input placeholder="https://sponsor-website.com" value={sponsorUrl} onChange={(e) => setSponsorUrl(e.target.value)} className="bg-[#FFFFFF]" />
+            <Button type="submit" variant="outline" className="border-[#172554] text-[#172554] cursor-pointer">
               Add Sponsor
             </Button>
           </form>
 
-          <div className="glass-panel rounded-2xl p-6 space-y-3">
-            <h2 className="font-heading text-lg font-bold text-white">
+          <div className="minimal-card bg-[#FFFFFF] rounded-2xl p-6 space-y-3">
+            <h2 className="font-heading text-lg font-bold text-[#172554]">
               Recent Contact Inquiries ({inquiries.length})
             </h2>
             {inquiries.length === 0 ? (
-              <p className="text-xs text-slate-400">No inquiries submitted yet.</p>
+              <p className="text-xs text-[#64748B]">No inquiries submitted yet.</p>
             ) : (
               <div className="space-y-2.5 max-h-64 overflow-y-auto">
                 {inquiries.map((inq) => (
-                  <div key={inq.id} className="rounded-xl border border-white/10 bg-[#040814]/80 p-3 text-xs">
-                    <p className="font-semibold text-white">{inq.subject}</p>
-                    <p className="text-slate-400">{inq.name} · {inq.email}</p>
-                    <p className="mt-1 text-slate-300">{inq.message}</p>
+                  <div key={inq.id} className="rounded-xl border border-[#E5E7EB] bg-[#F8FAFC] p-3 text-xs">
+                    <p className="font-semibold text-[#172554]">{inq.subject}</p>
+                    <p className="text-[#64748B]">{inq.name} · {inq.email}</p>
+                    <p className="mt-1 text-[#475569]">{inq.message}</p>
                   </div>
                 ))}
               </div>
@@ -982,13 +982,13 @@ export function AdminDashboardClient({
 
       {/* QR CHECK-IN DESK */}
       {tab === "checkin" && (
-        <div className="glass-panel rounded-2xl p-6 sm:p-8 max-w-xl space-y-5">
+        <div className="minimal-card bg-[#FFFFFF] rounded-2xl p-6 sm:p-8 max-w-xl space-y-5">
           <div className="space-y-1">
-            <h2 className="font-heading text-xl font-bold text-white flex items-center gap-2">
-              <QrCode className="size-5 text-cyan-400" />
+            <h2 className="font-heading text-xl font-bold text-[#172554] flex items-center gap-2">
+              <QrCode className="size-5 text-[#172554]" />
               Staff QR Attendance Check-In
             </h2>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-[#64748B]">
               Paste or scan a participant&apos;s QR verification payload or UUID reference. Only
               confirmed registrations can check in, and duplicate check-ins are blocked by Postgres.
             </p>
@@ -1002,9 +1002,9 @@ export function AdminDashboardClient({
               value={qrInput}
               onChange={(e) => setQrInput(e.target.value)}
               placeholder='Paste UUID or {"v":1,"ref":"..."}'
-              className="bg-[#040814] border-white/15 font-mono text-xs"
+              className="bg-[#FFFFFF] border-[#CBD5E1] font-mono text-xs"
             />
-            <Button type="submit" className="w-full bg-gradient-to-r from-blue-600 to-cyan-500 text-white cursor-pointer">
+            <Button type="submit" className="w-full bg-[#172554] text-white cursor-pointer">
               Verify &amp; Record Attendance
             </Button>
           </form>
@@ -1014,8 +1014,8 @@ export function AdminDashboardClient({
               role="alert"
               className={`rounded-xl border p-4 text-xs flex items-start gap-2.5 ${
                 checkinResult.ok
-                  ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-200"
-                  : "border-red-500/40 bg-red-500/10 text-red-200"
+                  ? "border-[#6EE7B7] bg-[#ECFDF5] text-[#065F46]"
+                  : "border-[#FCA5A5] bg-[#FEF2F2] text-[#991B1B]"
               }`}
             >
               {checkinResult.ok && <CheckCircle2 className="size-4 shrink-0 mt-0.5" />}

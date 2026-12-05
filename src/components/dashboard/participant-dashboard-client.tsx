@@ -60,11 +60,11 @@ export interface DashboardGameScoreItem {
 }
 
 const STATUS_STYLE: Record<string, string> = {
-  confirmed: "border-emerald-400/40 bg-emerald-500/15 text-emerald-300",
-  pending: "border-amber-400/40 bg-amber-500/15 text-amber-300",
-  waitlisted: "border-blue-400/40 bg-blue-500/15 text-blue-300",
-  cancelled: "border-slate-500/40 bg-slate-500/15 text-slate-300",
-  rejected: "border-red-400/40 bg-red-500/15 text-red-300",
+  confirmed: "border-[#6EE7B7] bg-[#ECFDF5] text-[#047857]",
+  pending: "border-[#FCD34D] bg-[#FFFBEB] text-[#B45309]",
+  waitlisted: "border-blue-400/40 bg-[#F8FAFC] text-[#172554]",
+  cancelled: "border-[#CBD5E1] bg-[#F8FAFC] text-[#475569]",
+  rejected: "border-[#FCA5A5] bg-[#FEF2F2] text-[#B91C1C]",
 };
 
 export function ParticipantDashboardClient({
@@ -165,32 +165,32 @@ export function ParticipantDashboardClient({
     <div className="grid gap-8 lg:grid-cols-12">
       {/* Sidebar */}
       <aside className="lg:col-span-3 space-y-4">
-        <div className="glass-panel rounded-2xl p-5 space-y-4">
+        <div className="minimal-card bg-[#FFFFFF] rounded-2xl p-5 space-y-4">
           <div className="flex items-center gap-3">
             {profile?.avatar_url ? (
               <img
                 src={profile.avatar_url}
                 alt={profile.full_name || "Participant"}
-                className="size-11 rounded-full border border-cyan-400/40 object-cover"
+                className="size-11 rounded-full border border-[#172554] object-cover"
               />
             ) : (
-              <div className="flex size-11 items-center justify-center rounded-full bg-cyan-500/15 text-cyan-300">
+              <div className="flex size-11 items-center justify-center rounded-full bg-[#F8FAFC] text-[#172554]">
                 <User className="size-5" />
               </div>
             )}
             <div className="min-w-0">
-              <p className="truncate font-heading text-sm font-bold text-white">
+              <p className="truncate font-heading text-sm font-bold text-[#172554]">
                 {participant?.full_name || profile?.full_name || "Participant"}
               </p>
-              <p className="truncate text-xs text-slate-400">{profile?.email}</p>
+              <p className="truncate text-xs text-[#64748B]">{profile?.email}</p>
             </div>
           </div>
 
-          <div className="rounded-xl border border-cyan-500/30 bg-[#040814]/80 p-3">
-            <p className="font-mono text-[10px] uppercase tracking-widest text-slate-400">
+          <div className="rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] p-3">
+            <p className="font-mono text-[10px] uppercase tracking-widest text-[#64748B]">
               Registration ID
             </p>
-            <p className="font-mono text-base font-bold text-cyan-300">
+            <p className="font-mono text-base font-bold text-[#172554]">
               {participant?.registration_code || "Pending Registration"}
             </p>
           </div>
@@ -203,8 +203,8 @@ export function ParticipantDashboardClient({
                 onClick={() => setActiveTab(item.id)}
                 className={`flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-xs font-semibold transition cursor-pointer ${
                   activeTab === item.id
-                    ? "bg-gradient-to-r from-blue-600/25 to-cyan-500/20 text-cyan-200 border border-cyan-500/35"
-                    : "text-slate-400 hover:bg-white/5 hover:text-white"
+                    ? "bg-[#F8FAFC] text-[#172554] border border-[#CBD5E1]"
+                    : "text-[#64748B] hover:bg-[#F8FAFC] hover:text-[#172554]"
                 }`}
               >
                 <item.icon className="size-4 shrink-0" />
@@ -220,54 +220,54 @@ export function ParticipantDashboardClient({
         {activeTab === "overview" && (
           <>
             <div className="grid gap-4 sm:grid-cols-3">
-              <div className="glass-panel rounded-xl p-5">
-                <p className="text-xs text-slate-400">Registered Events</p>
-                <p className="mt-1 font-mono text-2xl font-bold text-white">
+              <div className="minimal-card bg-[#FFFFFF] rounded-xl p-5">
+                <p className="text-xs text-[#64748B]">Registered Events</p>
+                <p className="mt-1 font-mono text-2xl font-bold text-[#172554]">
                   {registrations.length}
                 </p>
               </div>
-              <div className="glass-panel rounded-xl p-5">
-                <p className="text-xs text-slate-400">Overall Game Points</p>
-                <p className="mt-1 font-mono text-2xl font-bold text-cyan-400">
+              <div className="minimal-card bg-[#FFFFFF] rounded-xl p-5">
+                <p className="text-xs text-[#64748B]">Overall Game Points</p>
+                <p className="mt-1 font-mono text-2xl font-bold text-[#172554]">
                   {overallPoints}
                 </p>
               </div>
-              <div className="glass-panel rounded-xl p-5">
-                <p className="text-xs text-slate-400">Leaderboard Rank</p>
-                <p className="mt-1 font-mono text-2xl font-bold text-violet-300">
+              <div className="minimal-card bg-[#FFFFFF] rounded-xl p-5">
+                <p className="text-xs text-[#64748B]">Leaderboard Rank</p>
+                <p className="mt-1 font-mono text-2xl font-bold text-[#172554]">
                   {overallRank ? `#${overallRank}` : "Unranked"}
                 </p>
               </div>
             </div>
 
             {!participant ? (
-              <div className="glass-panel rounded-2xl p-8 text-center space-y-4">
-                <Sparkles className="mx-auto size-10 text-cyan-400" />
-                <h2 className="font-heading text-2xl font-bold text-white">
+              <div className="minimal-card bg-[#FFFFFF] rounded-2xl p-8 text-center space-y-4">
+                <Sparkles className="mx-auto size-10 text-[#172554]" />
+                <h2 className="font-heading text-2xl font-bold text-[#172554]">
                   Claim Your Unique TECH27 ID
                 </h2>
-                <p className="mx-auto max-w-md text-sm text-slate-400">
+                <p className="mx-auto max-w-md text-sm text-[#64748B]">
                   Register for any TECHITHON&apos;27 event to generate your official{" "}
-                  <code className="font-mono text-cyan-300">TECH27-XXXXXX</code> participant pass
+                  <code className="font-mono text-[#172554]">TECH27-XXXXXX</code> participant pass
                   and QR check-in token.
                 </p>
                 <Link
                   href="/register"
-                  className="inline-flex h-11 items-center rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 px-6 text-sm font-semibold text-white"
+                  className="inline-flex h-11 items-center rounded-xl bg-[#172554] px-6 text-sm font-semibold text-white"
                 >
                   Register for an Event
                 </Link>
               </div>
             ) : (
-              <div className="glass-panel rounded-2xl p-6 grid gap-6 md:grid-cols-12 items-center">
+              <div className="minimal-card bg-[#FFFFFF] rounded-2xl p-6 grid gap-6 md:grid-cols-12 items-center">
                 <div className="md:col-span-8 space-y-3">
-                  <Badge className="border border-cyan-500/35 bg-cyan-500/10 text-cyan-300">
+                  <Badge className="border border-[#CBD5E1] bg-[#F8FAFC] text-[#172554]">
                     Official Participant Profile
                   </Badge>
-                  <h2 className="font-heading text-2xl font-bold text-white">
+                  <h2 className="font-heading text-2xl font-bold text-[#172554]">
                     {participant.full_name}
                   </h2>
-                  <div className="grid gap-2 text-xs text-slate-300 sm:grid-cols-2">
+                  <div className="grid gap-2 text-xs text-[#475569] sm:grid-cols-2">
                     <p><span className="text-slate-500">College:</span> {participant.college}</p>
                     <p><span className="text-slate-500">Department:</span> {participant.department}</p>
                     <p><span className="text-slate-500">Year:</span> {participant.academic_year}</p>
@@ -287,27 +287,27 @@ export function ParticipantDashboardClient({
             )}
 
             {/* Quick Registrations Preview */}
-            <div className="glass-panel rounded-2xl p-6 space-y-4">
+            <div className="minimal-card bg-[#FFFFFF] rounded-2xl p-6 space-y-4">
               <div className="flex items-center justify-between">
-                <h3 className="font-heading text-lg font-bold text-white">
+                <h3 className="font-heading text-lg font-bold text-[#172554]">
                   Recent Event Registrations
                 </h3>
-                <Link href="/register" className="text-xs font-semibold text-cyan-400 hover:underline">
+                <Link href="/register" className="text-xs font-semibold text-[#172554] hover:underline">
                   + Register Another Event
                 </Link>
               </div>
               {registrations.length === 0 ? (
-                <p className="text-sm text-slate-400">No event registrations yet.</p>
+                <p className="text-sm text-[#64748B]">No event registrations yet.</p>
               ) : (
                 <div className="space-y-3">
                   {registrations.map((reg) => (
                     <div
                       key={reg.id}
-                      className="flex flex-col justify-between gap-3 rounded-xl border border-white/10 bg-[#040814]/80 p-4 sm:flex-row sm:items-center"
+                      className="flex flex-col justify-between gap-3 rounded-xl border border-[#E5E7EB] bg-[#F8FAFC] p-4 sm:flex-row sm:items-center"
                     >
                       <div className="space-y-1">
                         <div className="flex items-center gap-2">
-                          <p className="font-heading font-semibold text-white">
+                          <p className="font-heading font-semibold text-[#172554]">
                             {reg.event?.title}
                           </p>
                           <Badge
@@ -317,14 +317,14 @@ export function ParticipantDashboardClient({
                             {reg.status}
                           </Badge>
                         </div>
-                        <p className="text-xs text-slate-400">
+                        <p className="text-xs text-[#64748B]">
                           {reg.event?.event_date} · {reg.event?.venue}
                           {reg.team ? ` · Team: ${reg.team.name} (${reg.team.team_code})` : ""}
                         </p>
                       </div>
                       <a
                         href={`/api/registrations/${reg.id}/pdf`}
-                        className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-cyan-500/35 bg-cyan-500/10 px-3.5 text-xs font-semibold text-cyan-300 hover:bg-cyan-500/20"
+                        className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-[#CBD5E1] bg-[#F8FAFC] px-3.5 text-xs font-semibold text-[#172554] hover:bg-[#F8FAFC]"
                       >
                         <Download className="size-3.5" />
                         PDF Pass
@@ -338,53 +338,53 @@ export function ParticipantDashboardClient({
         )}
 
         {activeTab === "registrations" && (
-          <div className="glass-panel rounded-2xl p-6 space-y-5">
+          <div className="minimal-card bg-[#FFFFFF] rounded-2xl p-6 space-y-5">
             <div className="flex items-center justify-between">
-              <h2 className="font-heading text-xl font-bold text-white">
+              <h2 className="font-heading text-xl font-bold text-[#172554]">
                 My Registered Events &amp; Check-In Passes
               </h2>
               <Link
                 href="/register"
-                className="rounded-lg bg-gradient-to-r from-blue-600 to-cyan-500 px-3.5 py-2 text-xs font-semibold text-white"
+                className="rounded-lg bg-[#172554] px-3.5 py-2 text-xs font-semibold text-white"
               >
                 + Register New Event
               </Link>
             </div>
             {registrations.length === 0 ? (
-              <p className="text-sm text-slate-400">You have not registered for any events yet.</p>
+              <p className="text-sm text-[#64748B]">You have not registered for any events yet.</p>
             ) : (
               <div className="grid gap-4">
                 {registrations.map((reg) => (
                   <div
                     key={reg.id}
-                    className="flex flex-col justify-between gap-5 rounded-xl border border-white/10 bg-[#040814]/80 p-5 md:flex-row md:items-center"
+                    className="flex flex-col justify-between gap-5 rounded-xl border border-[#E5E7EB] bg-[#F8FAFC] p-5 md:flex-row md:items-center"
                   >
                     <div className="space-y-2">
                       <div className="flex flex-wrap items-center gap-2">
-                        <h3 className="font-heading text-lg font-bold text-white">
+                        <h3 className="font-heading text-lg font-bold text-[#172554]">
                           {reg.event?.title}
                         </h3>
                         <Badge variant="outline" className={STATUS_STYLE[reg.status] || ""}>
                           {reg.status}
                         </Badge>
                         {reg.checked_in_at && (
-                          <Badge className="bg-emerald-500/20 text-emerald-300 border-emerald-500/40">
+                          <Badge className="bg-[#ECFDF5] text-[#047857] border-[#6EE7B7]">
                             Checked In
                           </Badge>
                         )}
                       </div>
-                      <p className="text-xs text-slate-400">
+                      <p className="text-xs text-[#64748B]">
                         {reg.event?.event_date} · {reg.event?.start_time.slice(0, 5)} IST ·{" "}
                         {reg.event?.venue}
                       </p>
-                      <p className="text-xs text-slate-300 capitalize">
+                      <p className="text-xs text-[#475569] capitalize">
                         Mode: {reg.participation_type}
                         {reg.team ? ` — ${reg.team.name} (${reg.team.team_code})` : ""}
                       </p>
                       <div className="pt-2">
                         <a
                           href={`/api/registrations/${reg.id}/pdf`}
-                          className="inline-flex h-9 items-center gap-2 rounded-lg bg-cyan-500/15 border border-cyan-500/35 px-4 text-xs font-semibold text-cyan-300 hover:bg-cyan-500/25"
+                          className="inline-flex h-9 items-center gap-2 rounded-lg bg-[#F8FAFC] border border-[#CBD5E1] px-4 text-xs font-semibold text-[#172554] hover:bg-[#172554]"
                         >
                           <Download className="size-3.5" />
                           Download Confirmation PDF
@@ -404,24 +404,24 @@ export function ParticipantDashboardClient({
         )}
 
         {activeTab === "schedule" && (
-          <div className="glass-panel rounded-2xl p-6 space-y-4">
-            <h2 className="font-heading text-xl font-bold text-white">
+          <div className="minimal-card bg-[#FFFFFF] rounded-2xl p-6 space-y-4">
+            <h2 className="font-heading text-xl font-bold text-[#172554]">
               Festival Event Schedules
             </h2>
             <div className="space-y-3">
               {schedules.map((s) => (
                 <div
                   key={s.id}
-                  className="flex flex-col justify-between gap-2 rounded-xl border border-white/10 bg-[#040814]/80 p-4 sm:flex-row sm:items-center"
+                  className="flex flex-col justify-between gap-2 rounded-xl border border-[#E5E7EB] bg-[#F8FAFC] p-4 sm:flex-row sm:items-center"
                 >
                   <div>
-                    <span className="font-mono text-[11px] text-cyan-400">
+                    <span className="font-mono text-[11px] text-[#172554]">
                       DAY 0{s.day_number} · {s.stage || "Main"}
                     </span>
-                    <p className="font-heading font-semibold text-white">{s.title}</p>
-                    <p className="text-xs text-slate-400">{s.venue}</p>
+                    <p className="font-heading font-semibold text-[#172554]">{s.title}</p>
+                    <p className="text-xs text-[#64748B]">{s.venue}</p>
                   </div>
-                  <span className="font-mono text-xs text-slate-300">
+                  <span className="font-mono text-xs text-[#475569]">
                     {new Date(s.start_time).toLocaleTimeString("en-IN", {
                       hour: "2-digit",
                       minute: "2-digit",
@@ -435,14 +435,14 @@ export function ParticipantDashboardClient({
         )}
 
         {activeTab === "announcements" && (
-          <div className="glass-panel rounded-2xl p-6 space-y-4">
+          <div className="minimal-card bg-[#FFFFFF] rounded-2xl p-6 space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="font-heading text-xl font-bold text-white">
+              <h2 className="font-heading text-xl font-bold text-[#172554]">
                 Live Announcements
               </h2>
               <Badge
                 variant="outline"
-                className="border-emerald-400/40 bg-emerald-500/10 text-emerald-300 font-mono text-[10px]"
+                className="border-[#6EE7B7] bg-[#ECFDF5] text-[#047857] font-mono text-[10px]"
               >
                 REALTIME
               </Badge>
@@ -451,12 +451,12 @@ export function ParticipantDashboardClient({
               {announcements.map((a) => (
                 <div
                   key={a.id}
-                  className="rounded-xl border border-white/10 bg-[#040814]/80 p-4 space-y-1.5"
+                  className="rounded-xl border border-[#E5E7EB] bg-[#F8FAFC] p-4 space-y-1.5"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <Badge
                       variant="outline"
-                      className="border-cyan-500/30 text-cyan-300 uppercase font-mono text-[10px]"
+                      className="border-[#CBD5E1] text-[#172554] uppercase font-mono text-[10px]"
                     >
                       {a.category}
                     </Badge>
@@ -466,8 +466,8 @@ export function ParticipantDashboardClient({
                         : ""}
                     </span>
                   </div>
-                  <h3 className="font-heading font-semibold text-white">{a.title}</h3>
-                  <p className="text-xs text-slate-300 leading-relaxed">{a.content}</p>
+                  <h3 className="font-heading font-semibold text-[#172554]">{a.title}</h3>
+                  <p className="text-xs text-[#475569] leading-relaxed">{a.content}</p>
                 </div>
               ))}
             </div>
@@ -476,18 +476,18 @@ export function ParticipantDashboardClient({
 
         {activeTab === "games" && (
           <div className="space-y-6">
-            <div className="glass-panel rounded-2xl p-6 space-y-4">
+            <div className="minimal-card bg-[#FFFFFF] rounded-2xl p-6 space-y-4">
               <div className="flex items-center justify-between">
-                <h2 className="font-heading text-xl font-bold text-white flex items-center gap-2">
-                  <Medal className="size-5 text-cyan-400" />
+                <h2 className="font-heading text-xl font-bold text-[#172554] flex items-center gap-2">
+                  <Medal className="size-5 text-[#172554]" />
                   Your Game Scores &amp; Leaderboard Standing
                 </h2>
-                <Link href="/games" className="text-xs font-semibold text-cyan-400 hover:underline">
+                <Link href="/games" className="text-xs font-semibold text-[#172554] hover:underline">
                   Play Games &rarr;
                 </Link>
               </div>
               {gameScores.length === 0 ? (
-                <p className="text-sm text-slate-400">
+                <p className="text-sm text-[#64748B]">
                   No games played yet. Visit the Game Arena to earn leaderboard points!
                 </p>
               ) : (
@@ -495,17 +495,17 @@ export function ParticipantDashboardClient({
                   {gameScores.map((gs) => (
                     <div
                       key={gs.id}
-                      className="rounded-xl border border-white/10 bg-[#040814]/80 p-4 flex items-center justify-between"
+                      className="rounded-xl border border-[#E5E7EB] bg-[#F8FAFC] p-4 flex items-center justify-between"
                     >
                       <div>
-                        <p className="font-heading font-semibold text-white">
+                        <p className="font-heading font-semibold text-[#172554]">
                           {gs.game?.title}
                         </p>
-                        <p className="text-xs text-slate-400">
+                        <p className="text-xs text-[#64748B]">
                           Attempts: {gs.attempts_count}
                         </p>
                       </div>
-                      <span className="font-mono text-lg font-bold text-cyan-400">
+                      <span className="font-mono text-lg font-bold text-[#172554]">
                         {gs.best_score}/{gs.game?.max_points}
                       </span>
                     </div>
@@ -514,18 +514,18 @@ export function ParticipantDashboardClient({
               )}
             </div>
 
-            <div className="glass-panel rounded-2xl p-6 space-y-4">
+            <div className="minimal-card bg-[#FFFFFF] rounded-2xl p-6 space-y-4">
               <div className="flex items-center justify-between">
-                <h2 className="font-heading text-xl font-bold text-white flex items-center gap-2">
-                  <Trophy className="size-5 text-amber-400" />
+                <h2 className="font-heading text-xl font-bold text-[#172554] flex items-center gap-2">
+                  <Trophy className="size-5 text-[#B45309]" />
                   Official Competition Results
                 </h2>
-                <Link href="/winners" className="text-xs font-semibold text-cyan-400 hover:underline">
+                <Link href="/winners" className="text-xs font-semibold text-[#172554] hover:underline">
                   Winners Podium &rarr;
                 </Link>
               </div>
               {winners.length === 0 ? (
-                <p className="text-sm text-slate-400">
+                <p className="text-sm text-[#64748B]">
                   Official winners will appear here once published by Results Managers.
                 </p>
               ) : (
@@ -533,17 +533,17 @@ export function ParticipantDashboardClient({
                   {winners.map((w) => (
                     <div
                       key={w.id}
-                      className="rounded-xl border border-white/10 bg-[#040814]/80 p-4 flex items-center justify-between"
+                      className="rounded-xl border border-[#E5E7EB] bg-[#F8FAFC] p-4 flex items-center justify-between"
                     >
                       <div>
-                        <p className="font-mono text-[11px] text-amber-300">
+                        <p className="font-mono text-[11px] text-[#B45309]">
                           Position #{w.position} · {w.event?.title}
                         </p>
-                        <p className="font-heading font-semibold text-white">
+                        <p className="font-heading font-semibold text-[#172554]">
                           {w.winner_display_name}
                         </p>
                       </div>
-                      <Badge className="bg-amber-500/15 text-amber-300 border-amber-400/30">
+                      <Badge className="bg-[#FFFBEB] text-[#B45309] border-[#FCD34D]">
                         {w.prize_title}
                       </Badge>
                     </div>

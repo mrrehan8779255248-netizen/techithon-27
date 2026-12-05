@@ -57,10 +57,10 @@ export function GoogleSignInButton({
         type="button"
         onClick={handleGoogleLogin}
         disabled={loading}
-        className={`h-12 w-full rounded-xl bg-gradient-to-r from-blue-600 via-cyan-500 to-blue-600 text-white font-semibold shadow-lg shadow-cyan-500/20 hover:opacity-95 transition-all cursor-pointer ${className ?? ""}`}
+        className={`h-11 w-full rounded-md bg-[#172554] text-[#FFFFFF] font-semibold hover:bg-[#172554]/90 transition cursor-pointer ${className ?? ""}`}
       >
         {loading ? (
-          <Loader2 className="mr-2 size-4 animate-spin" />
+          <Loader2 className="mr-2 size-4 animate-spin" aria-hidden="true" />
         ) : (
           <svg className="mr-2.5 size-4" viewBox="0 0 24 24" aria-hidden="true">
             <path
@@ -72,15 +72,15 @@ export function GoogleSignInButton({
         {loading ? "Redirecting to Google..." : label}
       </Button>
 
-      <div className="flex items-center justify-center gap-1.5 text-xs text-slate-400">
-        <ShieldCheck className="size-3.5 text-cyan-400" />
+      <div className="flex items-center justify-center gap-1.5 text-xs text-[#64748B]">
+        <ShieldCheck className="size-3.5 text-[#172554]" aria-hidden="true" />
         <span>Secured via OAuth 2.0 Authorization Code Flow + PKCE</span>
       </div>
 
       {error && (
         <div
           role="alert"
-          className="rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs text-red-300"
+          className="rounded-md border border-[#FCA5A5] bg-[#FEF2F2] px-3 py-2 text-xs text-[#B91C1C]"
         >
           {error}
         </div>

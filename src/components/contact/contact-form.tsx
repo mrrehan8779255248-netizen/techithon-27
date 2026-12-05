@@ -46,7 +46,10 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="glass-panel rounded-2xl p-6 sm:p-8 space-y-5">
+    <form
+      onSubmit={handleSubmit}
+      className="minimal-card rounded-lg bg-[#FFFFFF] p-6 sm:p-8 space-y-5"
+    >
       {/* Honeypot anti-spam field */}
       <input
         type="text"
@@ -61,7 +64,9 @@ export function ContactForm() {
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="space-y-2">
-          <Label htmlFor="contact-name">Your Name</Label>
+          <Label htmlFor="contact-name" className="text-[#172554]">
+            Your Name
+          </Label>
           <Input
             id="contact-name"
             name="name"
@@ -70,12 +75,14 @@ export function ContactForm() {
             required
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="Aarav Sharma"
-            className="bg-[#040814]/80 border-white/15"
+            placeholder="Your full name"
+            className="h-10 bg-[#FFFFFF] border-[#CBD5E1] text-[#172554]"
           />
         </div>
         <div className="space-y-2">
-          <Label htmlFor="contact-email">Email Address</Label>
+          <Label htmlFor="contact-email" className="text-[#172554]">
+            Email Address
+          </Label>
           <Input
             id="contact-email"
             name="email"
@@ -88,25 +95,29 @@ export function ContactForm() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="student@college.edu"
-            className="bg-[#040814]/80 border-white/15"
+            className="h-10 bg-[#FFFFFF] border-[#CBD5E1] text-[#172554]"
           />
         </div>
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="contact-subject">Subject</Label>
+        <Label htmlFor="contact-subject" className="text-[#172554]">
+          Subject
+        </Label>
         <Input
           id="contact-subject"
           required
           value={subject}
           onChange={(e) => setSubject(e.target.value)}
           placeholder="Event inquiry, sponsorship, or technical query"
-          className="bg-[#040814]/80 border-white/15"
+          className="h-10 bg-[#FFFFFF] border-[#CBD5E1] text-[#172554]"
         />
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="contact-message">Message</Label>
+        <Label htmlFor="contact-message" className="text-[#172554]">
+          Message
+        </Label>
         <Textarea
           id="contact-message"
           required
@@ -114,20 +125,22 @@ export function ContactForm() {
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           placeholder="How can the TECHITHON'27 organizing team assist you?"
-          className="bg-[#040814]/80 border-white/15"
+          className="bg-[#FFFFFF] border-[#CBD5E1] text-[#172554]"
         />
       </div>
 
       {status && (
         <div
           role="alert"
-          className={`flex items-center gap-2 rounded-xl border p-3.5 text-xs ${
+          className={`flex items-center gap-2 rounded-md border p-3.5 text-xs ${
             status.type === "success"
-              ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-300"
-              : "border-red-500/40 bg-red-500/10 text-red-300"
+              ? "border-[#CBD5E1] bg-[#F8FAFC] text-[#172554]"
+              : "border-[#FCA5A5] bg-[#FEF2F2] text-[#B91C1C]"
           }`}
         >
-          {status.type === "success" && <CheckCircle2 className="size-4 shrink-0" />}
+          {status.type === "success" && (
+            <CheckCircle2 className="size-4 shrink-0 text-[#172554]" aria-hidden="true" />
+          )}
           <span>{status.text}</span>
         </div>
       )}
@@ -135,12 +148,12 @@ export function ContactForm() {
       <Button
         type="submit"
         disabled={submitting}
-        className="h-11 w-full rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 text-white font-semibold cursor-pointer"
+        className="h-11 w-full rounded-md bg-[#172554] text-[#FFFFFF] font-semibold hover:bg-[#172554]/90 cursor-pointer"
       >
         {submitting ? (
-          <Loader2 className="mr-2 size-4 animate-spin" />
+          <Loader2 className="mr-2 size-4 animate-spin" aria-hidden="true" />
         ) : (
-          <Send className="mr-2 size-4" />
+          <Send className="mr-2 size-4" aria-hidden="true" />
         )}
         {submitting ? "Sending Inquiry..." : "Send Message"}
       </Button>

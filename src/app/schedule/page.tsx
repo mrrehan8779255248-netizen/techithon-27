@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteHeader } from "@/components/layout/site-header";
 import { Footer } from "@/components/layout/footer";
+import { EmptyState } from "@/components/ui/empty-state";
 import { getEventSchedules, getSiteSettings } from "@/lib/services/festival-data";
 import { Badge } from "@/components/ui/badge";
-import { Clock, MapPin, ArrowUpRight } from "lucide-react";
+import { Clock, MapPin, ArrowUpRight, Calendar } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Festival Schedule",
@@ -30,96 +31,106 @@ export default async function SchedulePage() {
   return (
     <div className="flex min-h-screen flex-col">
       <SiteHeader />
-      <main className="flex-1">
-        <section className="tech-grid-bg border-b border-white/10 py-14 sm:py-16">
+      <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
+        <section className="minimal-grid-bg border-b border-[#E5E7EB] py-14 sm:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-3">
             <Badge
               variant="outline"
-              className="border-cyan-500/40 bg-cyan-500/10 text-cyan-300 font-mono text-xs"
+              className="rounded border-[#CBD5E1] bg-[#FFFFFF] text-[#172554] font-mono text-[11px]"
             >
-              3-DAY FESTIVAL TIMELINE
+              FESTIVAL TIMELINE
             </Badge>
-            <h1 className="font-heading text-4xl font-bold text-white sm:text-5xl">
+            <h1 className="font-heading text-4xl font-bold text-[#172554] sm:text-5xl">
               TECHITHON&apos;27 Schedule
             </h1>
-            <p className="max-w-2xl text-sm text-slate-400 sm:text-base">
+            <p className="max-w-2xl text-sm text-[#64748B] sm:text-base">
               {settings.festival_info.date_display} · {settings.festival_info.venue}
             </p>
           </div>
         </section>
 
-        <section className="py-14">
+        <section className="bg-[#F8FAFC] py-14">
           <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 space-y-12">
-            {days.map((day) => (
-              <div key={day} className="space-y-5">
-                <div className="flex items-center gap-3">
-                  <span className="inline-flex h-9 items-center rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 px-4 font-mono text-xs font-bold uppercase tracking-widest text-white">
-                    Day 0{day}
-                  </span>
-                  <div className="h-px flex-1 bg-white/10" />
-                </div>
+            {days.length === 0 ? (
+              <EmptyState
+                icon={Calendar}
+                title="Schedule slots will be published shortly"
+                description="Official session timings and venue allocations will appear here once finalized by the committee."
+                actionLabel="Browse Events"
+                actionHref="/events"
+              />
+            ) : (
+              days.map((day) => (
+                <div key={day} className="space-y-5">
+                  <div className="flex items-center gap-3">
+                    <span className="inline-flex h-8 items-center rounded-md bg-[#172554] px-3.5 font-mono text-xs font-bold uppercase tracking-widest text-[#FFFFFF]">
+                      Day 0{day}
+                    </span>
+                    <div className="h-px flex-1 bg-[#E5E7EB]" />
+                  </div>
 
-                <div className="space-y-4">
-                  {byDay[day].map((slot) => {
-                    const start = new Date(slot.start_time);
-                    const end = new Date(slot.end_time);
-                    return (
-                      <div
-                        key={slot.id}
-                        className="glass-panel glass-panel-hover flex flex-col justify-between gap-4 rounded-xl p-5 sm:flex-row sm:items-center"
-                      >
-                        <div className="space-y-1.5">
-                          <div className="flex flex-wrap items-center gap-2">
-                            {slot.stage && (
-                              <Badge
-                                variant="outline"
-                                className="border-violet-400/35 bg-violet-500/10 text-violet-300 font-mono text-[10px]"
-                              >
-                                {slot.stage}
-                              </Badge>
+                  <div className="space-y-4">
+                    {byDay[day].map((slot) => {
+                      const start = new Date(slot.start_time);
+                      const end = new Date(slot.end_time);
+                      return (
+                        <div
+                          key={slot.id}
+                          className="minimal-card minimal-card-hover flex flex-col justify-between gap-4 rounded-lg bg-[#FFFFFF] p-5 sm:flex-row sm:items-center"
+                        >
+                          <div className="space-y-1.5">
+                            <div className="flex flex-wrap items-center gap-2">
+                              {slot.stage && (
+                                <Badge
+                                  variant="outline"
+                                  className="rounded border-[#CBD5E1] bg-[#F8FAFC] text-[#172554] font-mono text-[10px]"
+                                >
+                                  {slot.stage}
+                                </Badge>
+                              )}
+                              <span className="inline-flex items-center gap-1 font-mono text-xs font-medium text-[#172554]">
+                                <Clock className="size-3.5 text-[#64748B]" aria-hidden="true" />
+                                {start.toLocaleTimeString("en-IN", {
+                                  hour: "2-digit",
+                                  minute: "2-digit",
+                                  timeZone: "Asia/Kolkata",
+                                })}{" "}
+                                –{" "}
+                                {end.toLocaleTimeString("en-IN", {
+                                  hour: "2-digit",
+                                  minute: "2-digit",
+                                  timeZone: "Asia/Kolkata",
+                                })}
+                              </span>
+                            </div>
+                            <h2 className="font-heading text-lg font-bold text-[#172554]">
+                              {slot.title}
+                            </h2>
+                            {slot.description && (
+                              <p className="text-xs text-[#64748B]">{slot.description}</p>
                             )}
-                            <span className="inline-flex items-center gap-1 font-mono text-xs text-cyan-400">
-                              <Clock className="size-3.5" />
-                              {start.toLocaleTimeString("en-IN", {
-                                hour: "2-digit",
-                                minute: "2-digit",
-                                timeZone: "Asia/Kolkata",
-                              })}{" "}
-                              –{" "}
-                              {end.toLocaleTimeString("en-IN", {
-                                hour: "2-digit",
-                                minute: "2-digit",
-                                timeZone: "Asia/Kolkata",
-                              })}
-                            </span>
+                            <p className="flex items-center gap-1.5 text-xs text-[#64748B] pt-1">
+                              <MapPin className="size-3.5 text-[#172554]" aria-hidden="true" />
+                              {slot.venue}
+                            </p>
                           </div>
-                          <h2 className="font-heading text-lg font-bold text-white">
-                            {slot.title}
-                          </h2>
-                          {slot.description && (
-                            <p className="text-xs text-slate-400">{slot.description}</p>
-                          )}
-                          <p className="flex items-center gap-1.5 text-xs text-slate-400 pt-1">
-                            <MapPin className="size-3.5 text-cyan-400" />
-                            {slot.venue}
-                          </p>
-                        </div>
 
-                        {slot.event && (
-                          <Link
-                            href={`/events/${slot.event.slug}`}
-                            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-white/15 bg-slate-900/70 px-4 py-2 text-xs font-semibold text-cyan-300 hover:border-cyan-400/50 transition"
-                          >
-                            Event Details
-                            <ArrowUpRight className="size-3.5" />
-                          </Link>
-                        )}
-                      </div>
-                    );
-                  })}
+                          {slot.event && (
+                            <Link
+                              href={`/events/${slot.event.slug}`}
+                              className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-[#CBD5E1] bg-[#FFFFFF] px-4 py-2 text-xs font-semibold text-[#172554] hover:border-[#172554] transition"
+                            >
+                              Event Details
+                              <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                            </Link>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
                 </div>
-              </div>
-            ))}
+              ))
+            )}
           </div>
         </section>
       </main>

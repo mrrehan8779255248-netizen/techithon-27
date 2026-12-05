@@ -1,14 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
-  <defs>
-    <linearGradient id="gg" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#040814"/>
-      <stop offset="100%" stop-color="#0E1C3F"/>
-    </linearGradient>
-  </defs>
-  <rect width="800" height="500" fill="url(#gg)"/>
-  <circle cx="400" cy="220" r="150" stroke="#8B5CF6" stroke-width="1.5" stroke-dasharray="8 8" opacity="0.5"/>
-  <circle cx="400" cy="220" r="100" stroke="#22D3EE" stroke-width="2" opacity="0.7"/>
-  <polygon points="400,155 456,252 344,252" fill="#8B5CF6" fill-opacity="0.22" stroke="#22D3EE" stroke-width="2"/>
-  <text x="400" y="415" text-anchor="middle" fill="#F8FAFC" font-family="sans-serif" font-size="26" font-weight="700" letter-spacing="2">AI &amp; NEURAL EXHIBITION</text>
-  <text x="400" y="448" text-anchor="middle" fill="#94A3B8" font-family="monospace" font-size="14" letter-spacing="3">ATHARVA UNIVERSITY · MUMBAI</text>
+  <rect width="800" height="500" fill="#FFFFFF"/>
+  <g stroke="#E5E7EB" stroke-width="1">
+    <path d="M0 100H800M0 200H800M0 300H800M0 400H800M160 0V500M320 0V500M480 0V500M640 0V500"/>
+  </g>
+  <rect x="40" y="40" width="720" height="420" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <circle cx="400" cy="210" r="96" fill="#FFFFFF" stroke="#172554" stroke-width="2"/>
+  <circle cx="400" cy="210" r="64" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <rect x="376" y="186" width="48" height="48" rx="4" fill="#172554"/>
+  <text x="400" y="380" text-anchor="middle" fill="#172554" font-family="sans-serif" font-size="24" font-weight="700" letter-spacing="1.5">AI & NEURAL EXHIBITION</text>
+  <text x="400" y="414" text-anchor="middle" fill="#64748B" font-family="monospace" font-size="13" letter-spacing="3">ATHARVA UNIVERSITY · MUMBAI</text>
 </svg>

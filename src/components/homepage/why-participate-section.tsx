@@ -4,49 +4,55 @@ const REASONS = [
   {
     icon: Code2,
     title: "Technical Depth",
-    description: "Tackle real systems, algorithmic, and hardware engineering challenges curated by faculty and technical leads.",
+    description:
+      "Tackle real systems, algorithmic, and hardware engineering challenges curated by faculty and technical leads.",
   },
   {
     icon: Brain,
     title: "Problem-Solving Under Pressure",
-    description: "Sharpen analytical thinking and debugging speed in timed qualifiers and live hackathon sprints.",
+    description:
+      "Sharpen analytical thinking and debugging speed in timed qualifiers and focused engineering sprints.",
   },
   {
     icon: Lightbulb,
     title: "Applied Innovation",
-    description: "Move beyond slides—build working prototypes, AI workflows, and responsive software products.",
+    description:
+      "Move beyond conceptual slides—build working prototypes, AI workflows, and responsive software products.",
   },
   {
     icon: Users2,
     title: "Teamwork & Leadership",
-    description: "Collaborate across disciplines with teammates, dividing architecture, design, and delivery roles.",
+    description:
+      "Collaborate across disciplines with teammates, dividing architecture, interface design, and delivery roles.",
   },
   {
     icon: Rocket,
     title: "Creative Exploration",
-    description: "Experiment freely with emerging stacks, microcontrollers, and human-centered UI design.",
+    description:
+      "Experiment cleanly with modern frameworks, embedded hardware, and human-centered product engineering.",
   },
   {
     icon: Trophy,
     title: "Verified Recognition",
-    description: "Earn official winner podium honors, merit certificates, and live leaderboard recognition.",
+    description:
+      "Earn official winner podium placements, verified digital credentials, and live leaderboard recognition.",
   },
 ];
 
 export function WhyParticipateSection() {
   return (
-    <section className="border-b border-white/10 bg-[#050a18] py-20 sm:py-24">
+    <section className="border-b border-[#E5E7EB] bg-[#F8FAFC] py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center space-y-3 mb-14">
-          <p className="font-mono text-xs uppercase tracking-[0.22em] text-cyan-400">
-            04 // Why Participate
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#64748B]">
+            04 · Why Participate
           </p>
-          <h2 className="font-heading text-3xl font-bold text-white sm:text-4xl">
+          <h2 className="font-heading text-3xl font-bold text-[#172554] sm:text-4xl">
             Built for Curious Minds &amp; Competitive Builders
           </h2>
-          <p className="text-sm text-slate-400 sm:text-base">
-            Every track at TECHITHON&apos;27 is structured to reward real engineering craft,
-            collaboration, and bold ideas.
+          <p className="text-sm text-[#64748B] sm:text-base">
+            Every track at TECHITHON&apos;27 is structured to reward engineering discipline,
+            teamwork, and original execution.
           </p>
         </div>
 
@@ -54,15 +60,15 @@ export function WhyParticipateSection() {
           {REASONS.map((reason) => (
             <div
               key={reason.title}
-              className="glass-panel glass-panel-hover rounded-xl p-6 space-y-3"
+              className="minimal-card minimal-card-hover rounded-lg p-6 space-y-3 bg-[#FFFFFF]"
             >
-              <div className="inline-flex size-11 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600/20 to-cyan-500/20 border border-cyan-500/30 text-cyan-300">
-                <reason.icon className="size-5" />
+              <div className="inline-flex size-10 items-center justify-center rounded-md border border-[#E5E7EB] bg-[#F8FAFC] text-[#172554]">
+                <reason.icon className="size-5" aria-hidden="true" />
               </div>
-              <h3 className="font-heading text-lg font-semibold text-white">
+              <h3 className="font-heading text-lg font-semibold text-[#172554]">
                 {reason.title}
               </h3>
-              <p className="text-sm text-slate-400 leading-relaxed">
+              <p className="text-sm leading-relaxed text-[#64748B]">
                 {reason.description}
               </p>
             </div>

@@ -12,52 +12,57 @@ const PILLARS = [
     icon: Zap,
     title: "Applied Innovation",
     description:
-      "Hands-on problem solving under real engineering constraints, transforming classroom theory into working software and hardware.",
+      "Hands-on problem solving under engineering constraints, turning classroom theory into functional software and hardware.",
   },
   {
     icon: Users,
     title: "Collaborative Community",
     description:
-      "Cross-disciplinary teams unite programmers, designers, and hardware builders to prototype ambitious solutions together.",
+      "Individual innovators and multidisciplinary teams unite engineers, designers, and researchers on one unified platform.",
   },
   {
     icon: Layers,
     title: "Interactive Digital Arena",
     description:
-      "Beyond campus stages, compete online in server-verified tech quizzes, coding sprints, logic ciphers, and live leaderboards.",
+      "Compete both on campus and online with server-verified tech quizzes, coding puzzles, logic ciphers, and live standings.",
   },
 ];
 
 export function AboutFestivalSection() {
   return (
-    <section id="about" className="border-b border-white/10 py-20 sm:py-24">
+    <section id="about" className="border-b border-[#E5E7EB] bg-[#FFFFFF] py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-5 space-y-5">
-            <p className="font-mono text-xs uppercase tracking-[0.22em] text-cyan-400">
-              01 // About TECHITHON&apos;27
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#64748B]">
+              01 · About TECHITHON&apos;27
             </p>
-            <h2 className="font-heading text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            <h2 className="font-heading text-3xl font-bold tracking-tight text-[#172554] sm:text-4xl">
               A Premier Stage for Student Builders &amp; Technologists
             </h2>
-            <p className="text-base text-slate-300 leading-relaxed">
+            <p className="text-base leading-relaxed text-[#475569]">
               TECHITHON&apos;27 is the flagship annual technology festival of Atharva University,
-              Mumbai. Designed as a convergence point for engineering curiosity, competitive
-              problem-solving, and creative product building, the festival brings students together
-              to test ideas, ship real systems, and learn from peers and mentors.
+              Mumbai. Designed around WHERE INNOVATION MEETS IMAGINATION, it brings students
+              together to design, build, compete, and publish real technical work.
             </p>
-            <p className="text-sm text-slate-400 leading-relaxed">
-              Every participant receives a verified <code className="font-mono text-cyan-300">TECH27</code>{" "}
-              digital pass, access to individual and team competitions, interactive online challenges,
-              and transparent live result publishing.
+            <p className="text-sm leading-relaxed text-[#64748B]">
+              Every participant receives a unique{" "}
+              <code className="rounded bg-[#F8FAFC] px-1.5 py-0.5 font-mono text-xs text-[#172554] border border-[#E5E7EB]">
+                TECH27
+              </code>{" "}
+              participant identifier alongside unique per-event{" "}
+              <code className="rounded bg-[#F8FAFC] px-1.5 py-0.5 font-mono text-xs text-[#172554] border border-[#E5E7EB]">
+                REG27
+              </code>{" "}
+              registration records.
             </p>
             <div className="pt-2">
               <Link
                 href="/about"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-400 hover:text-cyan-300 transition"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#172554] underline-offset-4 hover:underline"
               >
                 Explore the Full Festival Story
-                <ArrowUpRight className="size-4" />
+                <ArrowUpRight className="size-4" aria-hidden="true" />
               </Link>
             </div>
           </div>
@@ -66,15 +71,15 @@ export function AboutFestivalSection() {
             {PILLARS.map((item) => (
               <div
                 key={item.title}
-                className="glass-panel glass-panel-hover rounded-xl p-6 space-y-3"
+                className="minimal-card minimal-card-hover rounded-lg p-6 space-y-3"
               >
-                <div className="inline-flex size-10 items-center justify-center rounded-lg border border-cyan-500/30 bg-cyan-500/10 text-cyan-300">
-                  <item.icon className="size-5" />
+                <div className="inline-flex size-10 items-center justify-center rounded-md border border-[#E5E7EB] bg-[#F8FAFC] text-[#172554]">
+                  <item.icon className="size-5" aria-hidden="true" />
                 </div>
-                <h3 className="font-heading text-lg font-semibold text-white">
+                <h3 className="font-heading text-lg font-semibold text-[#172554]">
                   {item.title}
                 </h3>
-                <p className="text-sm text-slate-400 leading-relaxed">
+                <p className="text-sm leading-relaxed text-[#64748B]">
                   {item.description}
                 </p>
               </div>

@@ -182,26 +182,26 @@ export function RegistrationForm({
 
   if (confirmation) {
     return (
-      <div className="glass-panel rounded-2xl p-6 sm:p-10 space-y-8">
-        <div className="flex flex-col items-start justify-between gap-4 border-b border-white/10 pb-6 sm:flex-row sm:items-center">
+      <div className="minimal-card bg-[#FFFFFF] rounded-2xl p-6 sm:p-10 space-y-8">
+        <div className="flex flex-col items-start justify-between gap-4 border-b border-[#E5E7EB] pb-6 sm:flex-row sm:items-center">
           <div className="space-y-1.5">
-            <Badge className="border border-emerald-400/40 bg-emerald-500/15 text-emerald-300">
+            <Badge className="border border-[#6EE7B7] bg-[#ECFDF5] text-[#047857]">
               <CheckCircle2 className="mr-1.5 size-3.5" />
               Registration Recorded
             </Badge>
-            <h2 className="font-heading text-2xl font-bold text-white sm:text-3xl">
+            <h2 className="font-heading text-2xl font-bold text-[#172554] sm:text-3xl">
               You&apos;re Registered for {confirmation.event_title}
             </h2>
-            <p className="text-sm text-slate-400">
+            <p className="text-sm text-[#64748B]">
               A confirmation notice has been logged/dispatched to{" "}
-              <span className="text-slate-200">{email}</span>.
+              <span className="text-[#172554]">{email}</span>.
             </p>
           </div>
-          <div className="rounded-xl border border-cyan-500/40 bg-cyan-500/10 px-5 py-3 text-center">
-            <p className="font-mono text-[10px] uppercase tracking-widest text-cyan-300">
+          <div className="rounded-xl border border-[#172554] bg-[#F8FAFC] px-5 py-3 text-center">
+            <p className="font-mono text-[10px] uppercase tracking-widest text-[#172554]">
               Unique Registration ID
             </p>
-            <p className="font-mono text-xl font-bold text-white">
+            <p className="font-mono text-xl font-bold text-[#172554]">
               {confirmation.registration_code}
             </p>
           </div>
@@ -209,25 +209,25 @@ export function RegistrationForm({
 
         <div className="grid gap-8 md:grid-cols-12 md:items-center">
           <div className="md:col-span-7 space-y-3 text-sm">
-            <div className="grid grid-cols-2 gap-3 rounded-xl border border-white/10 bg-[#040814]/80 p-4">
+            <div className="grid grid-cols-2 gap-3 rounded-xl border border-[#E5E7EB] bg-[#F8FAFC] p-4">
               <div>
-                <p className="text-xs text-slate-400">Participant</p>
-                <p className="font-semibold text-white">{fullName}</p>
+                <p className="text-xs text-[#64748B]">Participant</p>
+                <p className="font-semibold text-[#172554]">{fullName}</p>
               </div>
               <div>
-                <p className="text-xs text-slate-400">Status</p>
-                <p className="font-semibold uppercase text-amber-300">
+                <p className="text-xs text-[#64748B]">Status</p>
+                <p className="font-semibold uppercase text-[#B45309]">
                   {confirmation.status}
                 </p>
               </div>
               <div>
-                <p className="text-xs text-slate-400">Format</p>
-                <p className="capitalize text-white">{participationType}</p>
+                <p className="text-xs text-[#64748B]">Format</p>
+                <p className="capitalize text-[#172554]">{participationType}</p>
               </div>
               {confirmation.team_code && (
                 <div>
-                  <p className="text-xs text-slate-400">Team Code</p>
-                  <p className="font-mono text-cyan-300">{confirmation.team_code}</p>
+                  <p className="text-xs text-[#64748B]">Team Code</p>
+                  <p className="font-mono text-[#172554]">{confirmation.team_code}</p>
                 </div>
               )}
             </div>
@@ -235,14 +235,14 @@ export function RegistrationForm({
             <div className="flex flex-wrap gap-3 pt-2">
               <a
                 href={`/api/registrations/${confirmation.registration_id}/pdf`}
-                className="inline-flex h-11 items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 px-5 text-sm font-semibold text-white hover:opacity-95"
+                className="inline-flex h-11 items-center gap-2 rounded-xl bg-[#172554] px-5 text-sm font-semibold text-white hover:opacity-95"
               >
                 <Download className="size-4" />
                 Download Confirmation PDF
               </a>
               <Link
                 href="/dashboard"
-                className="inline-flex h-11 items-center gap-2 rounded-xl border border-white/15 bg-slate-900/70 px-5 text-sm font-semibold text-slate-200 hover:border-cyan-400/40"
+                className="inline-flex h-11 items-center gap-2 rounded-xl border border-[#CBD5E1] bg-[#FFFFFF] px-5 text-sm font-semibold text-[#172554] hover:border-[#172554]"
               >
                 Go to Participant Dashboard
               </Link>
@@ -264,13 +264,13 @@ export function RegistrationForm({
     selectedEvent && existingEventIds.includes(selectedEvent.id);
 
   return (
-    <form onSubmit={handleSubmit} className="glass-panel rounded-2xl p-6 sm:p-8 space-y-8">
+    <form onSubmit={handleSubmit} className="minimal-card bg-[#FFFFFF] rounded-2xl p-6 sm:p-8 space-y-8">
       {participant && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-cyan-500/30 bg-cyan-500/10 px-4 py-3 text-xs">
-          <span className="text-cyan-200">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] px-4 py-3 text-xs">
+          <span className="text-[#172554]">
             Your existing TECHITHON&apos;27 Participant ID will be reused across events:
           </span>
-          <span className="font-mono font-bold text-white">
+          <span className="font-mono font-bold text-[#172554]">
             {participant.registration_code}
           </span>
         </div>
@@ -278,7 +278,7 @@ export function RegistrationForm({
 
       {/* Event Selection */}
       <div className="space-y-4">
-        <h2 className="font-heading text-xl font-bold text-white">
+        <h2 className="font-heading text-xl font-bold text-[#172554]">
           1. Select Competition Track
         </h2>
         <div className="space-y-2">
@@ -288,7 +288,7 @@ export function RegistrationForm({
             value={eventId}
             onChange={(e) => handleEventChange(e.target.value)}
             required
-            className="flex h-11 w-full rounded-lg border border-white/15 bg-[#040814] px-3 text-sm text-white outline-none focus:border-cyan-400"
+            className="flex h-11 w-full rounded-lg border border-[#CBD5E1] bg-[#FFFFFF] px-3 text-sm text-[#172554] outline-none focus:border-[#172554]"
           >
             {events.map((ev) => {
               const isFull = ev.registered_count >= ev.capacity;
@@ -309,7 +309,7 @@ export function RegistrationForm({
         </div>
 
         {alreadyRegisteredForSelected && (
-          <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-200">
+          <div className="rounded-xl border border-[#FCD34D] bg-[#FFFBEB] p-3 text-xs text-[#92400E]">
             You already have an active registration for this event. View it in your{" "}
             <Link href="/dashboard" className="underline font-semibold">
               Participant Dashboard
@@ -320,8 +320,8 @@ export function RegistrationForm({
       </div>
 
       {/* Personal Details */}
-      <div className="space-y-4 border-t border-white/10 pt-6">
-        <h2 className="font-heading text-xl font-bold text-white">
+      <div className="space-y-4 border-t border-[#E5E7EB] pt-6">
+        <h2 className="font-heading text-xl font-bold text-[#172554]">
           2. Personal &amp; Academic Details
         </h2>
         <div className="grid gap-4 sm:grid-cols-2">
@@ -336,7 +336,7 @@ export function RegistrationForm({
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
               placeholder="Priya Deshmukh"
-              className="bg-[#040814]/80 border-white/15"
+              className="bg-[#F8FAFC] border-[#CBD5E1]"
             />
           </div>
           <div className="space-y-2">
@@ -352,7 +352,7 @@ export function RegistrationForm({
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="bg-[#040814]/80 border-white/15"
+              className="bg-[#F8FAFC] border-[#CBD5E1]"
             />
           </div>
           <div className="space-y-2">
@@ -368,7 +368,7 @@ export function RegistrationForm({
               value={mobile}
               onChange={(e) => setMobile(e.target.value)}
               placeholder="+91 98XXXXXXXX"
-              className="bg-[#040814]/80 border-white/15"
+              className="bg-[#F8FAFC] border-[#CBD5E1]"
             />
           </div>
           <div className="space-y-2">
@@ -382,7 +382,7 @@ export function RegistrationForm({
               value={college}
               onChange={(e) => setCollege(e.target.value)}
               placeholder="Atharva University, Mumbai"
-              className="bg-[#040814]/80 border-white/15"
+              className="bg-[#F8FAFC] border-[#CBD5E1]"
             />
           </div>
           <div className="space-y-2">
@@ -393,7 +393,7 @@ export function RegistrationForm({
               value={department}
               onChange={(e) => setDepartment(e.target.value)}
               placeholder="Computer Engineering / IT / AI&DS"
-              className="bg-[#040814]/80 border-white/15"
+              className="bg-[#F8FAFC] border-[#CBD5E1]"
             />
           </div>
           <div className="space-y-2">
@@ -402,7 +402,7 @@ export function RegistrationForm({
               id="academicYear"
               value={academicYear}
               onChange={(e) => setAcademicYear(e.target.value)}
-              className="flex h-10 w-full rounded-lg border border-white/15 bg-[#040814] px-3 text-sm text-white outline-none focus:border-cyan-400"
+              className="flex h-10 w-full rounded-lg border border-[#CBD5E1] bg-[#FFFFFF] px-3 text-sm text-[#172554] outline-none focus:border-[#172554]"
             >
               {ACADEMIC_YEARS.map((y) => (
                 <option key={y} value={y}>
@@ -419,7 +419,7 @@ export function RegistrationForm({
               value={city}
               onChange={(e) => setCity(e.target.value)}
               placeholder="Mumbai"
-              className="bg-[#040814]/80 border-white/15"
+              className="bg-[#F8FAFC] border-[#CBD5E1]"
             />
           </div>
         </div>
@@ -427,8 +427,8 @@ export function RegistrationForm({
 
       {/* Participation Type & Team Members */}
       {selectedEvent && (
-        <div className="space-y-4 border-t border-white/10 pt-6">
-          <h2 className="font-heading text-xl font-bold text-white">
+        <div className="space-y-4 border-t border-[#E5E7EB] pt-6">
+          <h2 className="font-heading text-xl font-bold text-[#172554]">
             3. Participation Mode
           </h2>
           <div className="flex flex-wrap gap-3">
@@ -438,8 +438,8 @@ export function RegistrationForm({
                 onClick={() => setParticipationType("individual")}
                 className={`rounded-xl border px-4 py-2.5 text-sm font-medium transition cursor-pointer ${
                   participationType === "individual"
-                    ? "border-cyan-400 bg-cyan-500/15 text-cyan-200"
-                    : "border-white/15 bg-[#040814]/60 text-slate-400"
+                    ? "border-[#172554] bg-[#F8FAFC] text-[#172554]"
+                    : "border-[#CBD5E1] bg-[#F8FAFC] text-[#64748B]"
                 }`}
               >
                 Individual Participation
@@ -451,8 +451,8 @@ export function RegistrationForm({
                 onClick={() => setParticipationType("team")}
                 className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-medium transition cursor-pointer ${
                   participationType === "team"
-                    ? "border-cyan-400 bg-cyan-500/15 text-cyan-200"
-                    : "border-white/15 bg-[#040814]/60 text-slate-400"
+                    ? "border-[#172554] bg-[#F8FAFC] text-[#172554]"
+                    : "border-[#CBD5E1] bg-[#F8FAFC] text-[#64748B]"
                 }`}
               >
                 <Users className="size-4" />
@@ -462,7 +462,7 @@ export function RegistrationForm({
           </div>
 
           {participationType === "team" && (
-            <div className="space-y-4 rounded-xl border border-white/10 bg-[#040814]/70 p-5">
+            <div className="space-y-4 rounded-xl border border-[#E5E7EB] bg-[#F8FAFC] p-5">
               <div className="space-y-2">
                 <Label htmlFor="teamName">Team Name</Label>
                 <Input
@@ -471,12 +471,12 @@ export function RegistrationForm({
                   value={teamName}
                   onChange={(e) => setTeamName(e.target.value)}
                   placeholder="Quantum Builders"
-                  className="bg-[#040814] border-white/15"
+                  className="bg-[#FFFFFF] border-[#CBD5E1]"
                 />
               </div>
 
               <div className="flex items-center justify-between">
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-[#64748B]">
                   Team Members (excluding you as Team Leader). Total allowed:{" "}
                   {selectedEvent.min_team_size}–{selectedEvent.max_team_size}.
                 </p>
@@ -486,7 +486,7 @@ export function RegistrationForm({
                     size="sm"
                     variant="outline"
                     onClick={addMember}
-                    className="border-cyan-500/30 text-cyan-300 cursor-pointer"
+                    className="border-[#CBD5E1] text-[#172554] cursor-pointer"
                   >
                     <Plus className="mr-1 size-3.5" />
                     Add Member
@@ -498,7 +498,7 @@ export function RegistrationForm({
                 {teamMembers.map((member, idx) => (
                   <div
                     key={idx}
-                    className="grid gap-3 rounded-lg border border-white/10 bg-slate-950/60 p-3 sm:grid-cols-12 sm:items-center"
+                    className="grid gap-3 rounded-lg border border-[#E5E7EB] bg-[#FFFFFF] p-3 sm:grid-cols-12 sm:items-center"
                   >
                     <Input
                       placeholder={`Member ${idx + 2} Full Name`}
@@ -508,7 +508,7 @@ export function RegistrationForm({
                         next[idx].name = e.target.value;
                         setTeamMembers(next);
                       }}
-                      className="sm:col-span-4 bg-[#040814] border-white/15"
+                      className="sm:col-span-4 bg-[#FFFFFF] border-[#CBD5E1]"
                     />
                     <Input
                       type="email"
@@ -519,7 +519,7 @@ export function RegistrationForm({
                         next[idx].email = e.target.value;
                         setTeamMembers(next);
                       }}
-                      className="sm:col-span-4 bg-[#040814] border-white/15"
+                      className="sm:col-span-4 bg-[#FFFFFF] border-[#CBD5E1]"
                     />
                     <Input
                       placeholder="Mobile (optional)"
@@ -529,12 +529,12 @@ export function RegistrationForm({
                         next[idx].mobile = e.target.value;
                         setTeamMembers(next);
                       }}
-                      className="sm:col-span-3 bg-[#040814] border-white/15"
+                      className="sm:col-span-3 bg-[#FFFFFF] border-[#CBD5E1]"
                     />
                     <button
                       type="button"
                       onClick={() => removeMember(idx)}
-                      className="sm:col-span-1 inline-flex justify-center text-red-400 hover:text-red-300 cursor-pointer"
+                      className="sm:col-span-1 inline-flex justify-center text-[#B91C1C] hover:text-[#B91C1C] cursor-pointer"
                       aria-label="Remove member"
                     >
                       <Trash2 className="size-4" />
@@ -549,8 +549,8 @@ export function RegistrationForm({
 
       {/* Admin-Configurable Additional Fields */}
       {customFields.length > 0 && (
-        <div className="space-y-4 border-t border-white/10 pt-6">
-          <h2 className="font-heading text-xl font-bold text-white">
+        <div className="space-y-4 border-t border-[#E5E7EB] pt-6">
+          <h2 className="font-heading text-xl font-bold text-[#172554]">
             4. Additional Participant Info
           </h2>
           <div className="grid gap-4 sm:grid-cols-2">
@@ -570,7 +570,7 @@ export function RegistrationForm({
                         [field.id]: e.target.value,
                       }))
                     }
-                    className="flex h-10 w-full rounded-lg border border-white/15 bg-[#040814] px-3 text-sm text-white"
+                    className="flex h-10 w-full rounded-lg border border-[#CBD5E1] bg-[#FFFFFF] px-3 text-sm text-[#172554]"
                   >
                     <option value="">Select...</option>
                     {(field.options ?? []).map((opt) => (
@@ -591,7 +591,7 @@ export function RegistrationForm({
                         [field.id]: e.target.value,
                       }))
                     }
-                    className="bg-[#040814]/80 border-white/15"
+                    className="bg-[#F8FAFC] border-[#CBD5E1]"
                   />
                 )}
               </div>
@@ -601,21 +601,21 @@ export function RegistrationForm({
       )}
 
       {/* Consent */}
-      <div className="space-y-4 border-t border-white/10 pt-6">
-        <label className="flex items-start gap-3 text-xs text-slate-300 cursor-pointer">
+      <div className="space-y-4 border-t border-[#E5E7EB] pt-6">
+        <label className="flex items-start gap-3 text-xs text-[#475569] cursor-pointer">
           <input
             type="checkbox"
             checked={consentAccepted}
             onChange={(e) => setConsentAccepted(e.target.checked)}
-            className="mt-0.5 size-4 rounded border-white/20 bg-[#040814]"
+            className="mt-0.5 size-4 rounded border-[#CBD5E1] bg-[#FFFFFF]"
           />
           <span>
             I confirm the accuracy of my participant details and agree to the{" "}
-            <Link href="/privacy" className="text-cyan-400 underline">
+            <Link href="/privacy" className="text-[#172554] underline">
               Privacy Policy
             </Link>{" "}
             and{" "}
-            <Link href="/terms" className="text-cyan-400 underline">
+            <Link href="/terms" className="text-[#172554] underline">
               Terms &amp; Conditions
             </Link>{" "}
             of TECHITHON&apos;27, Atharva University.
@@ -625,7 +625,7 @@ export function RegistrationForm({
         {error && (
           <div
             role="alert"
-            className="rounded-xl border border-red-500/35 bg-red-500/10 p-3.5 text-xs text-red-300"
+            className="rounded-xl border border-[#FCA5A5] bg-[#FEF2F2] p-3.5 text-xs text-[#B91C1C]"
           >
             {error}
           </div>
@@ -634,7 +634,7 @@ export function RegistrationForm({
         <Button
           type="submit"
           disabled={submitting || Boolean(alreadyRegisteredForSelected)}
-          className="h-12 w-full rounded-xl bg-gradient-to-r from-blue-600 via-cyan-500 to-blue-600 text-sm font-semibold text-white shadow-xl shadow-cyan-500/20 cursor-pointer"
+          className="h-12 w-full rounded-xl bg-[#172554] text-sm font-semibold text-white  cursor-pointer"
         >
           {submitting ? (
             <Loader2 className="mr-2 size-4 animate-spin" />

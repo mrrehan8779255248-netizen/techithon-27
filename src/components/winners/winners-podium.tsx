@@ -24,10 +24,10 @@ export function WinnersPodium({
   useEffect(() => {
     if (winners.length > 0 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       confetti({
-        particleCount: 65,
-        spread: 70,
+        particleCount: 45,
+        spread: 60,
         origin: { y: 0.6 },
-        colors: ["#3b82f6", "#22d3ee", "#8b5cf6", "#f59e0b"],
+        colors: ["#172554", "#64748B", "#CBD5E1"],
       });
     }
   }, [winners.length]);
@@ -62,14 +62,17 @@ export function WinnersPodium({
 
   return (
     <div className="space-y-8">
-      <div className="glass-panel rounded-2xl p-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="minimal-card rounded-lg bg-[#FFFFFF] p-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="relative flex-1 max-w-sm">
-          <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-400" />
+          <Search
+            className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[#64748B]"
+            aria-hidden="true"
+          />
           <Input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search winners, teams, or events..."
-            className="pl-9 bg-[#040814]/80 border-white/15"
+            className="h-10 pl-9 bg-[#FFFFFF] border-[#CBD5E1] text-[#172554]"
           />
         </div>
 
@@ -77,7 +80,7 @@ export function WinnersPodium({
           <select
             value={selectedEventId}
             onChange={(e) => setSelectedEventId(e.target.value)}
-            className="h-10 rounded-lg border border-white/15 bg-[#040814] px-3 text-xs text-white"
+            className="h-10 rounded-md border border-[#CBD5E1] bg-[#FFFFFF] px-3 text-xs text-[#172554]"
           >
             <option value="all">All Competition Tracks</option>
             {events.map((e) => (
@@ -90,23 +93,23 @@ export function WinnersPodium({
       </div>
 
       {groupedByEvent.length === 0 ? (
-        <div className="glass-panel rounded-2xl p-14 text-center space-y-4">
-          <div className="mx-auto inline-flex size-16 items-center justify-center rounded-2xl border border-amber-400/30 bg-amber-500/10 text-amber-300">
-            <Trophy className="size-8" />
+        <div className="minimal-card rounded-lg bg-[#FFFFFF] p-14 text-center space-y-4">
+          <div className="mx-auto inline-flex size-14 items-center justify-center rounded-lg border border-[#E5E7EB] bg-[#F8FAFC] text-[#172554]">
+            <Trophy className="size-7" aria-hidden="true" />
           </div>
-          <h2 className="font-heading text-2xl font-bold text-white">
+          <h2 className="font-heading text-2xl font-bold text-[#172554]">
             Official Results Pending Verification
           </h2>
-          <p className="mx-auto max-w-lg text-sm text-slate-400 leading-relaxed">
+          <p className="mx-auto max-w-lg text-sm text-[#64748B] leading-relaxed">
             No official competition winners have been published yet. To preserve competition
             integrity, only results verified and published by authorized Results Managers appear on
             this podium.
           </p>
           <Badge
             variant="outline"
-            className="border-emerald-500/35 bg-emerald-500/10 text-emerald-300 font-mono text-xs"
+            className="rounded border-[#CBD5E1] bg-[#F8FAFC] text-[#172554] font-mono text-xs"
           >
-            <ShieldCheck className="mr-1.5 size-3.5" />
+            <ShieldCheck className="mr-1.5 size-3.5" aria-hidden="true" />
             Verified Publishing Workflow Active
           </Badge>
         </div>
@@ -122,17 +125,17 @@ export function WinnersPodium({
 
             return (
               <section key={eventId} className="space-y-6">
-                <div className="flex items-center justify-between gap-4 border-b border-white/10 pb-3">
+                <div className="flex items-center justify-between gap-4 border-b border-[#E5E7EB] pb-3">
                   <div>
-                    <p className="font-mono text-[11px] uppercase tracking-widest text-cyan-400">
+                    <p className="font-mono text-[11px] uppercase tracking-widest text-[#64748B]">
                       Official Verified Result
                     </p>
-                    <h2 className="font-heading text-2xl font-bold text-white">
+                    <h2 className="font-heading text-2xl font-bold text-[#172554]">
                       {group.eventTitle}
                     </h2>
                   </div>
-                  <Badge className="border border-emerald-400/40 bg-emerald-500/15 text-emerald-300">
-                    <ShieldCheck className="mr-1 size-3.5" />
+                  <Badge className="rounded bg-[#172554] text-[#FFFFFF]">
+                    <ShieldCheck className="mr-1 size-3.5" aria-hidden="true" />
                     Published
                   </Badge>
                 </div>
@@ -145,12 +148,8 @@ export function WinnersPodium({
                     return (
                       <article
                         key={w.id}
-                        className={`glass-panel rounded-2xl p-6 space-y-4 transition-transform ${
-                          isFirst
-                            ? "border-amber-400/50 bg-gradient-to-b from-amber-500/10 to-[#091124] md:-translate-y-3 shadow-xl shadow-amber-500/10"
-                            : isSecond
-                              ? "border-slate-300/30"
-                              : "border-orange-400/30"
+                        className={`minimal-card rounded-lg bg-[#FFFFFF] p-6 space-y-4 ${
+                          isFirst ? "border-[#172554] ring-1 ring-[#172554]" : ""
                         }`}
                       >
                         <div className="flex items-center justify-between">
@@ -158,18 +157,16 @@ export function WinnersPodium({
                             variant="outline"
                             className={
                               isFirst
-                                ? "border-amber-400/50 bg-amber-500/20 text-amber-200 font-mono"
-                                : isSecond
-                                  ? "border-slate-300/40 bg-slate-400/15 text-slate-200 font-mono"
-                                  : "border-orange-400/40 bg-orange-500/15 text-orange-200 font-mono"
+                                ? "rounded border-[#172554] bg-[#172554] text-[#FFFFFF] font-mono"
+                                : "rounded border-[#CBD5E1] bg-[#F8FAFC] text-[#172554] font-mono"
                             }
                           >
                             {isFirst ? (
-                              <Crown className="mr-1.5 size-3.5" />
+                              <Crown className="mr-1.5 size-3.5" aria-hidden="true" />
                             ) : isSecond ? (
-                              <Medal className="mr-1.5 size-3.5" />
+                              <Medal className="mr-1.5 size-3.5" aria-hidden="true" />
                             ) : (
-                              <Award className="mr-1.5 size-3.5" />
+                              <Award className="mr-1.5 size-3.5" aria-hidden="true" />
                             )}
                             {w.position === 1
                               ? "1st Place"
@@ -178,7 +175,7 @@ export function WinnersPodium({
                                 : "3rd Place"}
                           </Badge>
                           {w.published_at && (
-                            <span className="text-[11px] text-slate-500">
+                            <span className="text-[11px] text-[#64748B]">
                               {new Date(w.published_at).toLocaleDateString("en-IN")}
                             </span>
                           )}
@@ -188,30 +185,30 @@ export function WinnersPodium({
                           <img
                             src={w.photo_url}
                             alt={w.winner_display_name}
-                            className="aspect-[16/10] w-full rounded-xl object-cover border border-white/10"
+                            className="aspect-[16/10] w-full rounded-md object-cover border border-[#E5E7EB]"
                           />
                         )}
 
                         <div>
-                          <h3 className="font-heading text-xl font-bold text-white">
+                          <h3 className="font-heading text-xl font-bold text-[#172554]">
                             {w.winner_display_name}
                           </h3>
                           {w.member_names?.length > 0 && (
-                            <p className="mt-1 text-xs text-slate-400">
+                            <p className="mt-1 text-xs text-[#64748B]">
                               {w.member_names.join(", ")}
                             </p>
                           )}
                         </div>
 
-                        <div className="rounded-xl border border-white/10 bg-[#040814]/80 px-3.5 py-2.5">
-                          <p className="font-mono text-[10px] uppercase tracking-wider text-cyan-400">
+                        <div className="rounded-md border border-[#E5E7EB] bg-[#F8FAFC] px-3.5 py-2.5">
+                          <p className="font-mono text-[10px] uppercase tracking-wider text-[#64748B]">
                             Prize / Honor
                           </p>
-                          <p className="text-sm font-semibold text-white">{w.prize_title}</p>
+                          <p className="text-sm font-semibold text-[#172554]">{w.prize_title}</p>
                         </div>
 
                         {w.announcement_text && (
-                          <p className="text-xs text-slate-300 leading-relaxed">
+                          <p className="text-xs text-[#475569] leading-relaxed">
                             {w.announcement_text}
                           </p>
                         )}

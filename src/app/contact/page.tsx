@@ -17,19 +17,19 @@ export default async function ContactPage() {
   return (
     <div className="flex min-h-screen flex-col">
       <SiteHeader />
-      <main className="flex-1 py-14 sm:py-20">
+      <main id="main-content" tabIndex={-1} className="flex-1 bg-[#F8FAFC] py-14 sm:py-20 outline-none">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="mb-12 space-y-3">
             <Badge
               variant="outline"
-              className="border-cyan-500/40 bg-cyan-500/10 text-cyan-300 font-mono text-xs"
+              className="rounded border-[#CBD5E1] bg-[#FFFFFF] text-[#172554] font-mono text-[11px]"
             >
               ORGANIZING DESK
             </Badge>
-            <h1 className="font-heading text-4xl font-bold text-white sm:text-5xl">
+            <h1 className="font-heading text-4xl font-bold text-[#172554] sm:text-5xl">
               Contact TECHITHON&apos;27
             </h1>
-            <p className="max-w-2xl text-sm text-slate-400 sm:text-base">
+            <p className="max-w-2xl text-sm text-[#64748B] sm:text-base">
               Questions about registrations, event rules, campus logistics, or sponsorship
               partnerships? Send an inquiry directly to the festival team.
             </p>
@@ -37,36 +37,36 @@ export default async function ContactPage() {
 
           <div className="grid gap-10 lg:grid-cols-12">
             <div className="lg:col-span-5 space-y-5">
-              <div className="glass-panel rounded-2xl p-6 space-y-5">
-                <h2 className="font-heading text-xl font-bold text-white">
+              <div className="minimal-card rounded-lg bg-[#FFFFFF] p-6 space-y-5">
+                <h2 className="font-heading text-xl font-bold text-[#172554]">
                   Campus &amp; Desk Details
                 </h2>
-                <div className="space-y-4 text-sm text-slate-300">
+                <div className="space-y-4 text-sm text-[#475569]">
                   <div className="flex items-start gap-3">
-                    <MapPin className="size-5 text-cyan-400 shrink-0 mt-0.5" />
+                    <MapPin className="size-5 text-[#172554] shrink-0 mt-0.5" aria-hidden="true" />
                     <div>
-                      <p className="font-medium text-white">Venue Address</p>
-                      <p className="text-slate-400">{settings.contact_info.address}</p>
+                      <p className="font-semibold text-[#172554]">Venue Address</p>
+                      <p className="text-[#64748B]">{settings.contact_info.address}</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <Mail className="size-5 text-blue-400 shrink-0 mt-0.5" />
+                    <Mail className="size-5 text-[#172554] shrink-0 mt-0.5" aria-hidden="true" />
                     <div>
-                      <p className="font-medium text-white">Official Email</p>
-                      <p className="text-slate-400 break-all">{settings.contact_info.email}</p>
+                      <p className="font-semibold text-[#172554]">Official Email</p>
+                      <p className="text-[#64748B] break-all">{settings.contact_info.email}</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <Phone className="size-5 text-violet-400 shrink-0 mt-0.5" />
+                    <Phone className="size-5 text-[#172554] shrink-0 mt-0.5" aria-hidden="true" />
                     <div>
-                      <p className="font-medium text-white">Coordinator Desk</p>
-                      <p className="text-slate-400">{settings.contact_info.phone}</p>
+                      <p className="font-semibold text-[#172554]">Coordinator Desk</p>
+                      <p className="text-[#64748B]">{settings.contact_info.phone}</p>
                     </div>
                   </div>
                 </div>
 
-                <div className="rounded-xl border border-white/10 bg-[#040814]/80 p-4 text-xs text-slate-400 flex items-start gap-2.5">
-                  <ShieldCheck className="size-4 text-emerald-400 shrink-0 mt-0.5" />
+                <div className="rounded-md border border-[#E5E7EB] bg-[#F8FAFC] p-4 text-xs text-[#64748B] flex items-start gap-2.5">
+                  <ShieldCheck className="size-4 text-[#172554] shrink-0 mt-0.5" aria-hidden="true" />
                   <span>
                     Inquiries are stored securely in PostgreSQL and protected by rate limiting and
                     automated spam filtering.

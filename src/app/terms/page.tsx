@@ -13,13 +13,13 @@ export default async function TermsPage() {
   return (
     <div className="flex min-h-screen flex-col">
       <SiteHeader />
-      <main className="flex-1 py-16">
-        <article className="mx-auto max-w-3xl px-4 sm:px-6 space-y-6 text-slate-300">
-          <h1 className="font-heading text-3xl font-bold text-white sm:text-4xl">
+      <main id="main-content" tabIndex={-1} className="flex-1 bg-[#F8FAFC] py-16 outline-none">
+        <article className="mx-auto max-w-3xl px-4 sm:px-6 space-y-6 text-[#475569]">
+          <h1 className="font-heading text-3xl font-bold text-[#172554] sm:text-4xl">
             Terms &amp; Conditions
           </h1>
-          <section className="glass-panel rounded-xl p-6 space-y-3 text-sm leading-relaxed">
-            <h2 className="font-heading text-lg font-semibold text-white">
+          <section className="minimal-card rounded-lg bg-[#FFFFFF] p-6 space-y-4 text-sm leading-relaxed">
+            <h2 className="font-heading text-lg font-semibold text-[#172554]">
               1. Eligibility &amp; Verification
             </h2>
             <p>
@@ -27,7 +27,7 @@ export default async function TermsPage() {
               identification along with their TECHITHON&apos;27 registration QR pass for on-campus
               check-in.
             </p>
-            <h2 className="font-heading text-lg font-semibold text-white pt-2">
+            <h2 className="font-heading text-lg font-semibold text-[#172554] pt-2">
               2. Fair Play &amp; Integrity
             </h2>
             <p>
@@ -35,7 +35,7 @@ export default async function TermsPage() {
               engage in plagiarism in competitions or interactive online games results in
               disqualification.
             </p>
-            <h2 className="font-heading text-lg font-semibold text-white pt-2">
+            <h2 className="font-heading text-lg font-semibold text-[#172554] pt-2">
               3. Official Results
             </h2>
             <p>

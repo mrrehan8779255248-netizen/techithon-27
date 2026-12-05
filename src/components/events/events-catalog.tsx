@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Calendar, MapPin, Search, Users } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
+import { EmptyState } from "@/components/ui/empty-state";
 import type { EventCategoryRow, EventWithCategory } from "@/lib/services/festival-data";
 
 export function EventsCatalog({
@@ -51,15 +52,18 @@ export function EventsCatalog({
   return (
     <div className="space-y-8">
       {/* Search & Mode Filters */}
-      <div className="glass-panel rounded-2xl p-5 space-y-4">
+      <div className="minimal-card rounded-lg bg-[#FFFFFF] p-5 space-y-4">
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div className="relative flex-1 max-w-md">
-            <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-400" />
+            <Search
+              className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[#64748B]"
+              aria-hidden="true"
+            />
             <Input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search events, categories, or departments..."
-              className="pl-9 bg-[#040814]/80 border-white/15"
+              className="h-10 pl-9 bg-[#FFFFFF] border-[#CBD5E1] text-[#172554]"
             />
           </div>
 
@@ -69,10 +73,10 @@ export function EventsCatalog({
                 key={mode}
                 type="button"
                 onClick={() => setModeFilter(mode)}
-                className={`rounded-lg px-3.5 py-1.5 text-xs font-medium capitalize transition cursor-pointer ${
+                className={`rounded-md px-3.5 py-2 text-xs font-medium capitalize transition cursor-pointer ${
                   modeFilter === mode
-                    ? "bg-cyan-500/20 text-cyan-300 border border-cyan-500/40"
-                    : "border border-white/10 bg-slate-900/60 text-slate-400 hover:text-white"
+                    ? "bg-[#172554] text-[#FFFFFF]"
+                    : "border border-[#CBD5E1] bg-[#FFFFFF] text-[#64748B] hover:text-[#172554] hover:border-[#172554]"
                 }`}
               >
                 {mode === "all" ? "All Formats" : mode}
@@ -86,10 +90,10 @@ export function EventsCatalog({
           <button
             type="button"
             onClick={() => setSelectedCategory("all")}
-            className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition cursor-pointer ${
+            className={`rounded-md px-3.5 py-1.5 text-xs font-medium transition cursor-pointer ${
               selectedCategory === "all"
-                ? "bg-gradient-to-r from-blue-600 to-cyan-500 text-white"
-                : "border border-white/10 bg-[#040814]/70 text-slate-300 hover:border-cyan-400/40"
+                ? "bg-[#172554] text-[#FFFFFF]"
+                : "border border-[#E5E7EB] bg-[#F8FAFC] text-[#64748B] hover:border-[#172554] hover:text-[#172554]"
             }`}
           >
             All Categories ({events.length})
@@ -99,10 +103,10 @@ export function EventsCatalog({
               key={cat.id}
               type="button"
               onClick={() => setSelectedCategory(cat.slug)}
-              className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition cursor-pointer ${
+              className={`rounded-md px-3.5 py-1.5 text-xs font-medium transition cursor-pointer ${
                 selectedCategory === cat.slug
-                  ? "bg-gradient-to-r from-blue-600 to-cyan-500 text-white"
-                  : "border border-white/10 bg-[#040814]/70 text-slate-300 hover:border-cyan-400/40"
+                  ? "bg-[#172554] text-[#FFFFFF]"
+                  : "border border-[#E5E7EB] bg-[#F8FAFC] text-[#64748B] hover:border-[#172554] hover:text-[#172554]"
               }`}
             >
               {cat.name}
@@ -113,14 +117,16 @@ export function EventsCatalog({
 
       {/* Event Grid */}
       {filtered.length === 0 ? (
-        <div className="glass-panel rounded-2xl p-12 text-center space-y-2">
-          <p className="font-heading text-lg font-semibold text-white">
-            No matching competitions found
-          </p>
-          <p className="text-sm text-slate-400">
-            Try clearing your search filter or selecting another technical track.
-          </p>
-        </div>
+        <EmptyState
+          title="No matching competitions found"
+          description="Try clearing your search filter or selecting another technical track."
+          actionLabel="Reset Filters"
+          onAction={() => {
+            setSearch("");
+            setSelectedCategory("all");
+            setModeFilter("all");
+          }}
+        />
       ) : (
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {filtered.map((event) => {
@@ -133,25 +139,25 @@ export function EventsCatalog({
             return (
               <article
                 key={event.id}
-                className="glass-panel glass-panel-hover flex flex-col overflow-hidden rounded-xl"
+                className="minimal-card minimal-card-hover flex flex-col overflow-hidden rounded-lg bg-[#FFFFFF]"
               >
-                <div className="relative aspect-[16/9] border-b border-white/10 bg-[#040814]">
+                <div className="relative aspect-[16/9] border-b border-[#E5E7EB] bg-[#F8FAFC]">
                   <img
                     src={event.banner_url || "/images/events/coding.svg"}
                     alt={event.title}
                     className="h-full w-full object-cover"
                   />
                   {event.category && (
-                    <Badge className="absolute top-3 left-3 border border-cyan-400/30 bg-[#040814]/85 text-cyan-300">
+                    <Badge className="absolute top-3 left-3 rounded border border-[#CBD5E1] bg-[#FFFFFF]/95 text-[#172554] font-mono text-[10px]">
                       {event.category.name}
                     </Badge>
                   )}
                   <Badge
                     variant="outline"
-                    className={`absolute top-3 right-3 ${
+                    className={`absolute top-3 right-3 rounded text-[10px] ${
                       isOpen
-                        ? "border-emerald-400/40 bg-emerald-500/15 text-emerald-300"
-                        : "border-amber-400/40 bg-amber-500/15 text-amber-300"
+                        ? "border-[#172554] bg-[#172554] text-[#FFFFFF]"
+                        : "border-[#CBD5E1] bg-[#FFFFFF] text-[#64748B]"
                     }`}
                   >
                     {isFull ? "Full" : isOpen ? "Open" : "Closed"}
@@ -159,23 +165,23 @@ export function EventsCatalog({
                 </div>
 
                 <div className="flex flex-1 flex-col p-6">
-                  <h2 className="font-heading text-xl font-bold text-white">
+                  <h2 className="font-heading text-xl font-bold text-[#172554]">
                     {event.title}
                   </h2>
-                  <p className="mt-2 flex-1 text-sm text-slate-400 leading-relaxed">
+                  <p className="mt-2 flex-1 text-sm text-[#64748B] leading-relaxed">
                     {event.short_description}
                   </p>
 
-                  <div className="mt-4 space-y-2 border-t border-white/10 pt-4 text-xs text-slate-400">
+                  <div className="mt-4 space-y-2 border-t border-[#E5E7EB] pt-4 text-xs text-[#64748B]">
                     <p className="flex items-center gap-2">
-                      <Calendar className="size-3.5 text-cyan-400 shrink-0" />
+                      <Calendar className="size-3.5 text-[#172554] shrink-0" aria-hidden="true" />
                       <span>
                         {event.event_date} · {event.start_time.slice(0, 5)} –{" "}
                         {event.end_time.slice(0, 5)}
                       </span>
                     </p>
                     <p className="flex items-center gap-2">
-                      <Users className="size-3.5 text-blue-400 shrink-0" />
+                      <Users className="size-3.5 text-[#172554] shrink-0" aria-hidden="true" />
                       <span>
                         {event.registered_count}/{event.capacity} registered ·{" "}
                         {event.participation_mode === "team"
@@ -186,7 +192,7 @@ export function EventsCatalog({
                       </span>
                     </p>
                     <p className="flex items-center gap-2">
-                      <MapPin className="size-3.5 text-violet-400 shrink-0" />
+                      <MapPin className="size-3.5 text-[#172554] shrink-0" aria-hidden="true" />
                       <span className="truncate">{event.venue}</span>
                     </p>
                   </div>
@@ -194,16 +200,16 @@ export function EventsCatalog({
                   <div className="mt-6 grid grid-cols-2 gap-3">
                     <Link
                       href={`/events/${event.slug}`}
-                      className="inline-flex h-10 items-center justify-center rounded-lg border border-white/15 bg-slate-900/70 text-xs font-semibold text-slate-200 hover:border-cyan-400/40 hover:text-white transition"
+                      className="inline-flex h-10 items-center justify-center rounded-md border border-[#CBD5E1] bg-[#FFFFFF] text-xs font-semibold text-[#172554] hover:border-[#172554] hover:bg-[#F8FAFC] transition"
                     >
                       View Details
                     </Link>
                     <Link
                       href={`/register?event=${event.slug}`}
-                      className={`inline-flex h-10 items-center justify-center rounded-lg text-xs font-semibold transition ${
+                      className={`inline-flex h-10 items-center justify-center rounded-md text-xs font-semibold transition ${
                         isOpen
-                          ? "bg-gradient-to-r from-blue-600 to-cyan-500 text-white hover:opacity-95"
-                          : "pointer-events-none bg-slate-800 text-slate-500"
+                          ? "bg-[#172554] text-[#FFFFFF] hover:bg-[#172554]/90"
+                          : "pointer-events-none bg-[#E5E7EB] text-[#64748B]"
                       }`}
                     >
                       {isFull ? "Capacity Full" : isOpen ? "Register Now" : "Closed"}

@@ -1,4 +1,5 @@
-import { CheckCircle2, ExternalLink, GraduationCap } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight, CheckCircle2, ExternalLink, GraduationCap } from "lucide-react";
 import type { UniversityInfoSetting } from "@/lib/services/festival-data";
 
 export function AboutUniversitySection({
@@ -7,58 +8,66 @@ export function AboutUniversitySection({
   university: UniversityInfoSetting;
 }) {
   return (
-    <section className="border-b border-white/10 bg-[#050b1a] py-20 sm:py-24">
+    <section className="border-b border-[#E5E7EB] bg-[#F8FAFC] py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="glass-panel relative overflow-hidden rounded-2xl p-8 sm:p-12">
-          <div className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-blue-600/15 blur-[90px]" />
-          <div className="relative z-10 grid gap-10 lg:grid-cols-12 lg:items-center">
+        <div className="minimal-card rounded-lg bg-[#FFFFFF] p-8 sm:p-12">
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7 space-y-5">
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-3.5">
                 <img
                   src="/images/logos/atharva-emblem.svg"
                   alt={`${university.name} Emblem`}
-                  className="size-12 rounded-xl"
+                  width={48}
+                  height={48}
+                  className="size-12 rounded-md"
                 />
                 <div>
-                  <p className="font-mono text-xs uppercase tracking-[0.2em] text-cyan-400">
-                    02 // Host Institution
+                  <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#64748B]">
+                    02 · Host Institution
                   </p>
-                  <h2 className="font-heading text-2xl font-bold text-white sm:text-3xl">
+                  <h2 className="font-heading text-2xl font-bold text-[#172554] sm:text-3xl">
                     {university.name}, Mumbai
                   </h2>
                 </div>
               </div>
 
-              <p className="text-sm font-medium text-blue-300">
+              <p className="text-sm font-semibold text-[#172554]">
                 {university.tagline}
               </p>
 
-              <p className="text-base text-slate-300 leading-relaxed">
+              <p className="text-base leading-relaxed text-[#475569]">
                 {university.description}
               </p>
 
-              <div className="pt-2">
+              <div className="flex flex-wrap items-center gap-3 pt-2">
+                <Link
+                  href="/university"
+                  className="inline-flex items-center gap-1.5 rounded-md bg-[#172554] px-4 py-2.5 text-sm font-semibold text-[#FFFFFF] hover:bg-[#172554]/90 transition"
+                >
+                  <GraduationCap className="size-4" aria-hidden="true" />
+                  University Overview
+                  <ArrowUpRight className="size-4" aria-hidden="true" />
+                </Link>
                 <a
                   href={university.website_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl border border-cyan-500/35 bg-cyan-500/10 px-5 py-2.5 text-sm font-semibold text-cyan-300 hover:bg-cyan-500/20 transition"
+                  className="inline-flex items-center gap-1.5 rounded-md border border-[#CBD5E1] bg-[#FFFFFF] px-4 py-2.5 text-sm font-semibold text-[#172554] hover:border-[#172554] transition"
                 >
-                  <GraduationCap className="size-4" />
-                  Visit Official University Website
-                  <ExternalLink className="size-3.5" />
+                  Official Website
+                  <ExternalLink className="size-3.5" aria-hidden="true" />
                 </a>
               </div>
             </div>
 
-            <div className="lg:col-span-5 space-y-3 rounded-xl border border-white/10 bg-[#040814]/80 p-6">
-              <p className="font-mono text-xs uppercase tracking-wider text-slate-400">
+            <div className="lg:col-span-5 space-y-3.5 rounded-md border border-[#E5E7EB] bg-[#F8FAFC] p-6">
+              <p className="font-mono text-xs uppercase tracking-wider text-[#64748B]">
                 Academic &amp; Innovation Ecosystem
               </p>
               <ul className="space-y-3">
                 {university.highlights.map((point) => (
-                  <li key={point} className="flex items-start gap-2.5 text-sm text-slate-300">
-                    <CheckCircle2 className="size-4 text-cyan-400 shrink-0 mt-0.5" />
+                  <li key={point} className="flex items-start gap-2.5 text-sm text-[#172554]">
+                    <CheckCircle2 className="size-4 text-[#172554] shrink-0 mt-0.5" aria-hidden="true" />
                     <span>{point}</span>
                   </li>
                 ))}

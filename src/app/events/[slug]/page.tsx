@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { SiteHeader } from "@/components/layout/site-header";
 import { Footer } from "@/components/layout/footer";
+import { LoadingState } from "@/components/ui/loading-state";
 import {
   getEventBySlug,
   getEvents,
@@ -64,19 +65,24 @@ async function EventDetailContent({
   );
 
   return (
-    <div className="glass-panel overflow-hidden rounded-2xl">
-      <div className="relative aspect-[21/9] w-full border-b border-white/10 bg-[#040814]">
-        <img
-          src={event.banner_url || "/images/events/coding.svg"}
-          alt={event.title}
-          className="h-full w-full object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#040814] via-[#040814]/40 to-transparent" />
-        <div className="absolute bottom-6 left-6 right-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-          <div className="space-y-2">
+    <div className="minimal-card overflow-hidden rounded-lg bg-[#FFFFFF]">
+      <div className="border-b border-[#E5E7EB] bg-[#F8FAFC]">
+        <div className="relative aspect-[21/9] w-full overflow-hidden border-b border-[#E5E7EB]">
+          <img
+            src={event.banner_url || "/images/events/coding.svg"}
+            alt={event.title}
+            className="h-full w-full object-cover"
+          />
+        </div>
+
+        <div className="flex flex-col gap-4 p-6 sm:p-8 sm:flex-row sm:items-end sm:justify-between bg-[#FFFFFF]">
+          <div className="space-y-2.5">
             <div className="flex flex-wrap gap-2">
               {event.category && (
-                <Badge className="border border-cyan-400/40 bg-cyan-500/15 text-cyan-200">
+                <Badge
+                  variant="outline"
+                  className="rounded border-[#CBD5E1] bg-[#F8FAFC] text-[#172554] font-mono text-xs"
+                >
                   {event.category.name}
                 </Badge>
               )}
@@ -84,8 +90,8 @@ async function EventDetailContent({
                 variant="outline"
                 className={
                   isOpen
-                    ? "border-emerald-400/40 bg-emerald-500/15 text-emerald-300"
-                    : "border-amber-400/40 bg-amber-500/15 text-amber-300"
+                    ? "rounded border-[#172554] bg-[#172554] text-[#FFFFFF]"
+                    : "rounded border-[#CBD5E1] bg-[#F8FAFC] text-[#64748B]"
                 }
               >
                 {isFull
@@ -95,7 +101,7 @@ async function EventDetailContent({
                     : "Registration Closed"}
               </Badge>
             </div>
-            <h1 className="font-heading text-3xl font-bold text-white sm:text-4xl">
+            <h1 className="font-heading text-3xl font-bold text-[#172554] sm:text-4xl">
               {event.title}
             </h1>
           </div>
@@ -103,10 +109,10 @@ async function EventDetailContent({
           {isOpen && (
             <Link
               href={`/register?event=${event.slug}`}
-              className="inline-flex h-11 shrink-0 items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 px-6 text-sm font-semibold text-white shadow-lg shadow-cyan-500/25 hover:opacity-95"
+              className="inline-flex h-11 shrink-0 items-center gap-2 rounded-md bg-[#172554] px-6 text-sm font-semibold text-[#FFFFFF] hover:bg-[#172554]/90 transition"
             >
               Register for Event
-              <ArrowRight className="size-4" />
+              <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
           )}
         </div>
@@ -115,45 +121,45 @@ async function EventDetailContent({
       <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-12">
         <div className="lg:col-span-8 space-y-8">
           <section className="space-y-2.5">
-            <h2 className="font-heading text-xl font-bold text-white">Overview</h2>
-            <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+            <h2 className="font-heading text-xl font-bold text-[#172554]">Overview</h2>
+            <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
               {event.description}
             </p>
           </section>
 
           <section className="space-y-3">
-            <h2 className="font-heading text-xl font-bold text-white flex items-center gap-2">
-              <ShieldAlert className="size-5 text-cyan-400" />
+            <h2 className="font-heading text-xl font-bold text-[#172554] flex items-center gap-2">
+              <ShieldAlert className="size-5 text-[#172554]" aria-hidden="true" />
               Rules &amp; Regulations
             </h2>
-            <div className="rounded-xl border border-white/10 bg-[#040814]/80 p-5 text-sm text-slate-300 whitespace-pre-line leading-relaxed">
+            <div className="rounded-md border border-[#E5E7EB] bg-[#F8FAFC] p-5 text-sm text-[#475569] whitespace-pre-line leading-relaxed">
               {event.rules}
             </div>
           </section>
 
           <section className="space-y-2.5">
-            <h2 className="font-heading text-xl font-bold text-white flex items-center gap-2">
-              <UserCheck className="size-5 text-blue-400" />
+            <h2 className="font-heading text-xl font-bold text-[#172554] flex items-center gap-2">
+              <UserCheck className="size-5 text-[#172554]" aria-hidden="true" />
               Eligibility
             </h2>
-            <p className="text-sm text-slate-300 leading-relaxed">{event.eligibility}</p>
+            <p className="text-sm text-[#475569] leading-relaxed">{event.eligibility}</p>
           </section>
 
           <section className="space-y-3">
-            <h2 className="font-heading text-xl font-bold text-white flex items-center gap-2">
-              <Trophy className="size-5 text-amber-400" />
+            <h2 className="font-heading text-xl font-bold text-[#172554] flex items-center gap-2">
+              <Trophy className="size-5 text-[#172554]" aria-hidden="true" />
               Prizes &amp; Recognition
             </h2>
             <div className="grid gap-3 sm:grid-cols-3">
               {Object.entries(prizes).map(([place, reward]) => (
                 <div
                   key={place}
-                  className="rounded-xl border border-white/10 bg-[#040814]/80 p-4"
+                  className="rounded-md border border-[#E5E7EB] bg-[#F8FAFC] p-4"
                 >
-                  <p className="font-mono text-[11px] uppercase tracking-wider text-cyan-400">
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-[#64748B]">
                     {place} place
                   </p>
-                  <p className="mt-1 text-sm font-medium text-white">{reward}</p>
+                  <p className="mt-1 text-sm font-semibold text-[#172554]">{reward}</p>
                 </div>
               ))}
             </div>
@@ -161,34 +167,34 @@ async function EventDetailContent({
         </div>
 
         <aside className="lg:col-span-4 space-y-5">
-          <div className="rounded-xl border border-white/10 bg-[#040814]/80 p-5 space-y-4 text-sm">
-            <h3 className="font-heading text-base font-bold text-white">Event Logistics</h3>
-            <div className="space-y-3 text-slate-300 text-xs sm:text-sm">
+          <div className="rounded-md border border-[#E5E7EB] bg-[#F8FAFC] p-5 space-y-4 text-sm">
+            <h3 className="font-heading text-base font-bold text-[#172554]">Event Logistics</h3>
+            <div className="space-y-3 text-[#64748B] text-xs sm:text-sm">
               <p className="flex items-start gap-2.5">
-                <Calendar className="size-4 text-cyan-400 shrink-0 mt-0.5" />
+                <Calendar className="size-4 text-[#172554] shrink-0 mt-0.5" aria-hidden="true" />
                 <span>
-                  <strong className="text-white block">Date</strong>
+                  <strong className="text-[#172554] block">Date</strong>
                   {event.event_date}
                 </span>
               </p>
               <p className="flex items-start gap-2.5">
-                <Clock className="size-4 text-blue-400 shrink-0 mt-0.5" />
+                <Clock className="size-4 text-[#172554] shrink-0 mt-0.5" aria-hidden="true" />
                 <span>
-                  <strong className="text-white block">Timing</strong>
+                  <strong className="text-[#172554] block">Timing</strong>
                   {event.start_time.slice(0, 5)} – {event.end_time.slice(0, 5)} IST
                 </span>
               </p>
               <p className="flex items-start gap-2.5">
-                <MapPin className="size-4 text-violet-400 shrink-0 mt-0.5" />
+                <MapPin className="size-4 text-[#172554] shrink-0 mt-0.5" aria-hidden="true" />
                 <span>
-                  <strong className="text-white block">Venue</strong>
+                  <strong className="text-[#172554] block">Venue</strong>
                   {event.venue}
                 </span>
               </p>
               <p className="flex items-start gap-2.5">
-                <Users className="size-4 text-emerald-400 shrink-0 mt-0.5" />
+                <Users className="size-4 text-[#172554] shrink-0 mt-0.5" aria-hidden="true" />
                 <span>
-                  <strong className="text-white block">Team Size</strong>
+                  <strong className="text-[#172554] block">Team Size</strong>
                   {event.participation_mode === "individual"
                     ? "Individual only (1 participant)"
                     : event.participation_mode === "team"
@@ -197,36 +203,36 @@ async function EventDetailContent({
                 </span>
               </p>
               <p className="flex items-start gap-2.5">
-                <Building2 className="size-4 text-cyan-400 shrink-0 mt-0.5" />
+                <Building2 className="size-4 text-[#172554] shrink-0 mt-0.5" aria-hidden="true" />
                 <span>
-                  <strong className="text-white block">Organizing Department</strong>
+                  <strong className="text-[#172554] block">Organizing Department</strong>
                   {event.organizing_department}
                 </span>
               </p>
               <p className="flex items-start gap-2.5">
-                <Mail className="size-4 text-blue-400 shrink-0 mt-0.5" />
+                <Mail className="size-4 text-[#172554] shrink-0 mt-0.5" aria-hidden="true" />
                 <span>
-                  <strong className="text-white block">Contact Person</strong>
+                  <strong className="text-[#172554] block">Contact Person</strong>
                   {event.contact_person}
                   {event.contact_email ? ` (${event.contact_email})` : ""}
                 </span>
               </p>
             </div>
 
-            <div className="border-t border-white/10 pt-4 space-y-2">
+            <div className="border-t border-[#E5E7EB] pt-4 space-y-2">
               <div className="flex items-center justify-between text-xs">
-                <span className="text-slate-400">Seat Occupancy</span>
-                <span className="font-mono text-cyan-300">
+                <span className="text-[#64748B]">Seat Occupancy</span>
+                <span className="font-mono font-semibold text-[#172554]">
                   {event.registered_count} / {event.capacity}
                 </span>
               </div>
-              <div className="h-2 w-full overflow-hidden rounded-full bg-slate-800">
+              <div className="h-2 w-full overflow-hidden rounded-full bg-[#E5E7EB]">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-blue-500 to-cyan-400"
+                  className="h-full rounded-full bg-[#172554]"
                   style={{ width: `${capacityPct}%` }}
                 />
               </div>
-              <p className="text-[11px] text-slate-500">
+              <p className="text-[11px] text-[#64748B]">
                 Deadline:{" "}
                 {new Date(event.registration_deadline).toLocaleString("en-IN", {
                   timeZone: "Asia/Kolkata",
@@ -237,13 +243,13 @@ async function EventDetailContent({
             {isOpen ? (
               <Link
                 href={`/register?event=${event.slug}`}
-                className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 text-sm font-semibold text-white hover:opacity-95 transition"
+                className="flex h-11 w-full items-center justify-center gap-2 rounded-md bg-[#172554] text-sm font-semibold text-[#FFFFFF] hover:bg-[#172554]/90 transition"
               >
                 Register Now
-                <ArrowRight className="size-4" />
+                <ArrowRight className="size-4" aria-hidden="true" />
               </Link>
             ) : (
-              <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-center text-xs text-amber-200">
+              <div className="rounded-md border border-[#CBD5E1] bg-[#FFFFFF] p-3 text-center text-xs text-[#64748B]">
                 Registrations are currently closed or capacity has been reached.
               </div>
             )}
@@ -262,20 +268,18 @@ export default async function EventDetailPage(props: {
   return (
     <div className="flex min-h-screen flex-col">
       <SiteHeader />
-      <main className="flex-1 py-10 sm:py-14">
+      <main id="main-content" tabIndex={-1} className="flex-1 bg-[#F8FAFC] py-10 sm:py-14 outline-none">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-8">
           <Link
             href="/events"
-            className="inline-flex items-center gap-2 text-xs font-medium text-slate-400 hover:text-cyan-300 transition"
+            className="inline-flex items-center gap-2 text-xs font-medium text-[#64748B] hover:text-[#172554] transition"
           >
-            <ArrowLeft className="size-3.5" />
+            <ArrowLeft className="size-3.5" aria-hidden="true" />
             Back to All Events
           </Link>
 
           <Suspense
-            fallback={
-              <div className="glass-panel h-[600px] animate-pulse rounded-2xl" />
-            }
+            fallback={<LoadingState title="Loading event details..." rows={6} />}
           >
             <EventDetailContent params={props.params} />
           </Suspense>

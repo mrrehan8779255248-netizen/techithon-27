@@ -11,27 +11,27 @@ export function InteractivePreviewSection({
   topLeaderboard: LeaderboardRow[];
 }) {
   return (
-    <section className="border-b border-white/10 py-20 sm:py-24">
+    <section className="border-b border-[#E5E7EB] bg-[#FFFFFF] py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-12 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="space-y-2">
-            <p className="font-mono text-xs uppercase tracking-[0.22em] text-cyan-400">
-              05 // Interactive Experience
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#64748B]">
+              05 · Interactive Activities
             </p>
-            <h2 className="font-heading text-3xl font-bold text-white sm:text-4xl">
-              Online Arena &amp; Live Leaderboard
+            <h2 className="font-heading text-3xl font-bold text-[#172554] sm:text-4xl">
+              Online Arena &amp; Live Standings
             </h2>
-            <p className="max-w-2xl text-sm text-slate-400 sm:text-base">
-              Play server-verified technical games, solve daily engineering challenges, and climb the
-              real-time festival leaderboard.
+            <p className="max-w-2xl text-sm text-[#64748B] sm:text-base">
+              Attempt server-verified technical games, daily engineering problems, and track your
+              ranking on the real-time leaderboard.
             </p>
           </div>
           <Link
             href="/games"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-400 hover:text-cyan-300 transition"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#172554] underline-offset-4 hover:underline"
           >
             Enter Game Arena
-            <ArrowRight className="size-4" />
+            <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
         </div>
 
@@ -42,34 +42,34 @@ export function InteractivePreviewSection({
               <Link
                 key={game.id}
                 href={`/games?play=${game.slug}`}
-                className="glass-panel glass-panel-hover group rounded-xl p-5 flex flex-col justify-between"
+                className="minimal-card minimal-card-hover group rounded-lg p-5 flex flex-col justify-between bg-[#FFFFFF]"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">
                     <Badge
                       variant="outline"
-                      className="border-violet-400/35 bg-violet-500/10 text-violet-300 uppercase font-mono text-[10px]"
+                      className="rounded border-[#CBD5E1] bg-[#F8FAFC] text-[#172554] uppercase font-mono text-[10px]"
                     >
                       {game.game_type}
                     </Badge>
-                    <span className="font-mono text-xs text-cyan-400">
+                    <span className="font-mono text-xs font-semibold text-[#172554]">
                       +{game.max_points} pts
                     </span>
                   </div>
-                  <h3 className="font-heading text-lg font-bold text-white group-hover:text-cyan-300 transition">
+                  <h3 className="font-heading text-lg font-bold text-[#172554] group-hover:underline">
                     {game.title}
                   </h3>
-                  <p className="mt-1.5 text-xs text-slate-400 leading-relaxed line-clamp-2">
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#64748B] line-clamp-2">
                     {game.description}
                   </p>
                 </div>
-                <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3 text-[11px] text-slate-400">
+                <div className="mt-4 flex items-center justify-between border-t border-[#E5E7EB] pt-3 text-[11px] text-[#64748B]">
                   <span className="inline-flex items-center gap-1">
-                    <Lock className="size-3 text-emerald-400" />
+                    <Lock className="size-3 text-[#172554]" aria-hidden="true" />
                     Server-verified
                   </span>
-                  <span className="inline-flex items-center gap-1 font-semibold text-cyan-400">
-                    Play <ArrowRight className="size-3" />
+                  <span className="inline-flex items-center gap-1 font-semibold text-[#172554]">
+                    Play <ArrowRight className="size-3" aria-hidden="true" />
                   </span>
                 </div>
               </Link>
@@ -77,55 +77,54 @@ export function InteractivePreviewSection({
 
             <Link
               href="/games?play=daily-challenge"
-              className="sm:col-span-2 glass-panel glass-panel-hover flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-xl border-cyan-500/30 p-5"
+              className="sm:col-span-2 minimal-card minimal-card-hover flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-lg border-[#CBD5E1] bg-[#F8FAFC] p-5"
             >
               <div className="flex items-start gap-3.5">
-                <div className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-cyan-500/15 text-cyan-300">
-                  <Flame className="size-5" />
+                <div className="inline-flex size-10 shrink-0 items-center justify-center rounded-md border border-[#E5E7EB] bg-[#FFFFFF] text-[#172554]">
+                  <Flame className="size-5" aria-hidden="true" />
                 </div>
                 <div>
-                  <h3 className="font-heading text-base font-bold text-white">
+                  <h3 className="font-heading text-base font-bold text-[#172554]">
                     Daily Tech Challenge
                   </h3>
-                  <p className="text-xs text-slate-400">
-                    One high-signal engineering problem every day. Earn bonus points toward your
-                    overall festival rank.
+                  <p className="text-xs text-[#64748B]">
+                    Daily engineering problem to earn verified points toward your festival ranking.
                   </p>
                 </div>
               </div>
-              <span className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-cyan-500/15 px-3.5 py-2 text-xs font-semibold text-cyan-300">
-                <Terminal className="size-3.5" />
+              <span className="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-[#172554] px-3.5 py-2 text-xs font-semibold text-[#FFFFFF]">
+                <Terminal className="size-3.5" aria-hidden="true" />
                 Attempt Today
               </span>
             </Link>
           </div>
 
           {/* Live Leaderboard Preview */}
-          <div className="lg:col-span-5 glass-panel rounded-2xl p-6 flex flex-col justify-between">
+          <div className="lg:col-span-5 minimal-card rounded-lg bg-[#FFFFFF] p-6 flex flex-col justify-between">
             <div>
-              <div className="flex items-center justify-between mb-5">
+              <div className="flex items-center justify-between mb-5 border-b border-[#E5E7EB] pb-4">
                 <div className="flex items-center gap-2">
-                  <Medal className="size-5 text-cyan-400" />
-                  <h3 className="font-heading text-lg font-bold text-white">
+                  <Medal className="size-5 text-[#172554]" aria-hidden="true" />
+                  <h3 className="font-heading text-lg font-bold text-[#172554]">
                     Live Standings
                   </h3>
                 </div>
                 <Badge
                   variant="outline"
-                  className="border-emerald-500/40 bg-emerald-500/10 text-emerald-300 font-mono text-[10px]"
+                  className="rounded border-[#CBD5E1] bg-[#F8FAFC] text-[#172554] font-mono text-[10px]"
                 >
                   REALTIME
                 </Badge>
               </div>
 
               {topLeaderboard.length === 0 ? (
-                <div className="rounded-xl border border-dashed border-white/15 bg-[#040814]/60 p-8 text-center space-y-2">
-                  <Gamepad2 className="mx-auto size-8 text-slate-500" />
-                  <p className="text-sm font-medium text-slate-300">
-                    Leaderboard is ready for the first challengers
+                <div className="rounded-md border border-dashed border-[#CBD5E1] bg-[#F8FAFC] p-8 text-center space-y-2">
+                  <Gamepad2 className="mx-auto size-8 text-[#64748B]" aria-hidden="true" />
+                  <p className="text-sm font-semibold text-[#172554]">
+                    Leaderboard ready for challengers
                   </p>
-                  <p className="text-xs text-slate-500">
-                    Sign in with Google and complete a game round to claim Rank #1.
+                  <p className="text-xs text-[#64748B]">
+                    Sign in with Google and complete a challenge round to claim Rank #1.
                   </p>
                 </div>
               ) : (
@@ -133,32 +132,28 @@ export function InteractivePreviewSection({
                   {topLeaderboard.map((entry, idx) => (
                     <div
                       key={entry.id}
-                      className="flex items-center justify-between rounded-xl border border-white/10 bg-[#040814]/70 px-4 py-3"
+                      className="flex items-center justify-between rounded-md border border-[#E5E7EB] bg-[#F8FAFC] px-4 py-3"
                     >
                       <div className="flex items-center gap-3 min-w-0">
                         <span
-                          className={`flex size-7 shrink-0 items-center justify-center rounded-lg font-mono text-xs font-bold ${
+                          className={`flex size-7 shrink-0 items-center justify-center rounded font-mono text-xs font-bold ${
                             idx === 0
-                              ? "bg-amber-500/20 text-amber-300 border border-amber-400/40"
-                              : idx === 1
-                                ? "bg-slate-400/20 text-slate-200 border border-slate-400/30"
-                                : idx === 2
-                                  ? "bg-orange-500/20 text-orange-300 border border-orange-400/30"
-                                  : "bg-slate-800 text-slate-400"
+                              ? "bg-[#172554] text-[#FFFFFF]"
+                              : "border border-[#CBD5E1] bg-[#FFFFFF] text-[#172554]"
                           }`}
                         >
                           #{idx + 1}
                         </span>
                         <div className="min-w-0">
-                          <p className="truncate text-sm font-semibold text-white">
+                          <p className="truncate text-sm font-semibold text-[#172554]">
                             {entry.display_name}
                           </p>
-                          <p className="font-mono text-[11px] text-slate-400">
+                          <p className="font-mono text-[11px] text-[#64748B]">
                             {entry.registration_code || "Registered Player"}
                           </p>
                         </div>
                       </div>
-                      <span className="font-mono text-sm font-bold text-cyan-400">
+                      <span className="font-mono text-sm font-bold text-[#172554]">
                         {entry.points} pts
                       </span>
                     </div>
@@ -167,13 +162,13 @@ export function InteractivePreviewSection({
               )}
             </div>
 
-            <div className="mt-6 pt-4 border-t border-white/10">
+            <div className="mt-6 pt-4 border-t border-[#E5E7EB]">
               <Link
                 href="/leaderboard"
-                className="flex w-full items-center justify-center gap-2 rounded-xl border border-white/15 bg-slate-900/70 py-2.5 text-xs font-semibold text-slate-200 hover:border-cyan-400/40 hover:text-white transition"
+                className="flex w-full items-center justify-center gap-2 rounded-md border border-[#CBD5E1] bg-[#FFFFFF] py-2.5 text-xs font-semibold text-[#172554] hover:border-[#172554] hover:bg-[#F8FAFC] transition"
               >
                 View Full Leaderboard
-                <ArrowRight className="size-3.5" />
+                <ArrowRight className="size-3.5" aria-hidden="true" />
               </Link>
             </div>
           </div>
