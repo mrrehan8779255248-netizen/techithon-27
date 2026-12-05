@@ -50,11 +50,20 @@ export function Navbar({ user }: { user: NavUserSummary | null }) {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-white/10 bg-[#040814]/80 backdrop-blur-xl">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-lg focus:bg-cyan-500 focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-slate-950 focus:outline-none"
+      >
+        Skip to main content
+      </a>
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link href="/" className="flex items-center gap-3 group">
           <img
             src="/images/logos/techithon-mark.svg"
             alt="TECHITHON'27 Logo"
+            fetchPriority="high"
+            width={36}
+            height={36}
             className="size-9 rounded-lg transition-transform duration-300 group-hover:scale-105"
           />
           <div className="flex flex-col leading-none">
@@ -75,6 +84,7 @@ export function Navbar({ user }: { user: NavUserSummary | null }) {
               <Link
                 key={link.href}
                 href={link.href}
+                aria-current={active ? "page" : undefined}
                 className={`relative px-3 py-2 text-sm font-medium rounded-lg transition-colors ${
                   active
                     ? "text-cyan-300 bg-cyan-500/10"

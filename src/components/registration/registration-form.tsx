@@ -329,6 +329,9 @@ export function RegistrationForm({
             <Label htmlFor="fullName">Full Name</Label>
             <Input
               id="fullName"
+              name="fullName"
+              autoComplete="name"
+              enterKeyHint="next"
               required
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
@@ -340,7 +343,12 @@ export function RegistrationForm({
             <Label htmlFor="email">Email Address (Google Account)</Label>
             <Input
               id="email"
+              name="email"
               type="email"
+              autoComplete="email"
+              spellCheck={false}
+              autoCapitalize="none"
+              enterKeyHint="next"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
@@ -351,6 +359,11 @@ export function RegistrationForm({
             <Label htmlFor="mobile">Mobile Number</Label>
             <Input
               id="mobile"
+              name="mobile"
+              type="tel"
+              inputMode="tel"
+              autoComplete="tel"
+              enterKeyHint="next"
               required
               value={mobile}
               onChange={(e) => setMobile(e.target.value)}
@@ -362,6 +375,9 @@ export function RegistrationForm({
             <Label htmlFor="college">College / University</Label>
             <Input
               id="college"
+              name="college"
+              autoComplete="organization"
+              enterKeyHint="next"
               required
               value={college}
               onChange={(e) => setCollege(e.target.value)}

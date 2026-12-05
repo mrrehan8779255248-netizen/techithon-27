@@ -64,6 +64,9 @@ export function ContactForm() {
           <Label htmlFor="contact-name">Your Name</Label>
           <Input
             id="contact-name"
+            name="name"
+            autoComplete="name"
+            enterKeyHint="next"
             required
             value={name}
             onChange={(e) => setName(e.target.value)}
@@ -75,7 +78,12 @@ export function ContactForm() {
           <Label htmlFor="contact-email">Email Address</Label>
           <Input
             id="contact-email"
+            name="email"
             type="email"
+            autoComplete="email"
+            spellCheck={false}
+            autoCapitalize="none"
+            enterKeyHint="next"
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}

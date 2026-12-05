@@ -18,6 +18,9 @@ export function Footer({
               <img
                 src="/images/logos/techithon-mark.svg"
                 alt="TECHITHON'27"
+                loading="lazy"
+                width={40}
+                height={40}
                 className="size-10 rounded-xl"
               />
               <div>

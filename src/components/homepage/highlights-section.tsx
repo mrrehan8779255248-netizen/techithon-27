@@ -29,6 +29,7 @@ export function HighlightsSection({ items }: { items: GalleryRow[] }) {
                 <img
                   src={item.image_url}
                   alt={item.title}
+                  loading="lazy"
                   className="h-full w-full object-cover"
                 />
                 <Badge className="absolute top-3 left-3 border border-white/15 bg-[#040814]/85 text-cyan-300 backdrop-blur text-[10px]">

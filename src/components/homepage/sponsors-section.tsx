@@ -48,6 +48,7 @@ export function SponsorsSection({ sponsors }: { sponsors: SponsorRow[] }) {
                   <img
                     src={sponsor.logo_url}
                     alt={sponsor.name}
+                    loading="lazy"
                     className="h-14 w-auto object-contain mb-4"
                   />
                 )}

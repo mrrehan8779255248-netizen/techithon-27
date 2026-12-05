@@ -47,6 +47,7 @@ export function FeaturedEventsSection({
                   <img
                     src={event.banner_url || "/images/events/coding.svg"}
                     alt={event.title}
+                    loading="lazy"
                     className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
                   />
                   <div className="absolute top-3 left-3 flex gap-2">
