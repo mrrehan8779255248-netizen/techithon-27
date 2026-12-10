@@ -95,7 +95,7 @@ export function Navbar({ user }: { user: NavUserSummary | null }) {
               >
                 {link.label}
                 {active && (
-                  <span className="absolute inset-x-2.5 -bottom-[1px] h-0.5 bg-[#172554]" />
+                  <span className="absolute inset-x-2.5 -bottom-[1px] h-0.5 bg-[#2563EB]" />
                 )}
               </Link>
             );
@@ -106,7 +106,7 @@ export function Navbar({ user }: { user: NavUserSummary | null }) {
         <div className="flex items-center gap-2 shrink-0">
           <Link
             href="/register"
-            className="hidden sm:inline-flex h-9 items-center gap-1.5 rounded-md bg-[#172554] px-3.5 text-xs font-semibold text-[#FFFFFF] hover:bg-[#172554]/90 transition"
+            className="hidden sm:inline-flex h-9 items-center gap-1.5 rounded-md bg-gradient-to-r from-[#172554] to-[#2563EB] px-3.5 text-xs font-semibold text-[#FFFFFF] shadow-sm hover:opacity-95 transition"
           >
             Register Now
             <ArrowRight className="size-3.5" aria-hidden="true" />

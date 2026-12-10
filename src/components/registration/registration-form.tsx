@@ -40,6 +40,7 @@ interface TeamMemberDraft {
 interface RegistrationSuccessData {
   registration_id: string;
   registration_code: string;
+  event_registration_code: string;
   qr_token: string;
   status: string;
   team_code: string | null;
@@ -53,7 +54,7 @@ export function RegistrationForm({
   participant,
   defaultEmail,
   initialEventSlug,
-  existingEventIds,
+  existingEventSlugs,
 }: {
   events: EventWithCategory[];
   customFields: CustomRegistrationField[];
@@ -61,14 +62,14 @@ export function RegistrationForm({
   participant: ParticipantRow | null;
   defaultEmail: string;
   initialEventSlug?: string;
-  existingEventIds: string[];
+  existingEventSlugs: string[];
 }) {
   const initialEvent =
     events.find((e) => e.slug === initialEventSlug) ??
-    events.find((e) => !existingEventIds.includes(e.id) && e.is_registration_open) ??
+    events.find((e) => !existingEventSlugs.includes(e.slug) && e.is_registration_open) ??
     events[0];
 
-  const [eventId, setEventId] = useState(initialEvent?.id ?? "");
+  const [eventSlug, setEventSlug] = useState(initialEvent?.slug ?? "");
   const [fullName, setFullName] = useState(
     participant?.full_name || profile?.full_name || ""
   );
@@ -90,8 +91,8 @@ export function RegistrationForm({
   const [city, setCity] = useState(participant?.city || profile?.city || "Mumbai");
 
   const selectedEvent = useMemo(
-    () => events.find((e) => e.id === eventId) ?? null,
-    [events, eventId]
+    () => events.find((e) => e.slug === eventSlug) ?? null,
+    [events, eventSlug]
   );
 
   const [participationType, setParticipationType] = useState<"individual" | "team">(
@@ -116,9 +117,9 @@ export function RegistrationForm({
     return () => clearTimeout(t);
   }, []);
 
-  const handleEventChange = (nextEventId: string) => {
-    setEventId(nextEventId);
-    const ev = events.find((e) => e.id === nextEventId);
+  const handleEventChange = (nextEventSlug: string) => {
+    setEventSlug(nextEventSlug);
+    const ev = events.find((e) => e.slug === nextEventSlug);
     if (ev?.participation_mode === "team") {
       setParticipationType("team");
     } else if (ev?.participation_mode === "individual") {
@@ -143,7 +144,7 @@ export function RegistrationForm({
 
     try {
       const payload = {
-        eventId,
+        eventSlug,
         fullName,
         email,
         mobile,
@@ -199,10 +200,10 @@ export function RegistrationForm({
           </div>
           <div className="rounded-xl border border-[#172554] bg-[#F8FAFC] px-5 py-3 text-center">
             <p className="font-mono text-[10px] uppercase tracking-widest text-[#172554]">
-              Unique Registration ID
+              Pass &amp; Registration ID
             </p>
-            <p className="font-mono text-xl font-bold text-[#172554]">
-              {confirmation.registration_code}
+            <p className="font-mono text-lg font-bold text-[#172554]">
+              {confirmation.registration_code} · {confirmation.event_registration_code}
             </p>
           </div>
         </div>
@@ -261,7 +262,7 @@ export function RegistrationForm({
   }
 
   const alreadyRegisteredForSelected =
-    selectedEvent && existingEventIds.includes(selectedEvent.id);
+    selectedEvent && existingEventSlugs.includes(selectedEvent.slug);
 
   return (
     <form onSubmit={handleSubmit} className="minimal-card bg-[#FFFFFF] rounded-2xl p-6 sm:p-8 space-y-8">
@@ -285,7 +286,7 @@ export function RegistrationForm({
           <Label htmlFor="reg-event">Technical Event</Label>
           <select
             id="reg-event"
-            value={eventId}
+            value={eventSlug}
             onChange={(e) => handleEventChange(e.target.value)}
             required
             className="flex h-11 w-full rounded-lg border border-[#CBD5E1] bg-[#FFFFFF] px-3 text-sm text-[#172554] outline-none focus:border-[#172554]"
@@ -297,10 +298,10 @@ export function RegistrationForm({
                 isFull ||
                 (nowMs !== null &&
                   new Date(ev.registration_deadline).getTime() <= nowMs);
-              const registered = existingEventIds.includes(ev.id);
+              const registered = existingEventSlugs.includes(ev.slug);
               return (
-                <option key={ev.id} value={ev.id}>
-                  {ev.title} ({ev.registered_count}/{ev.capacity} seats)
+                <option key={ev.slug} value={ev.slug}>
+                  {ev.title} ({ev.capacity} capacity)
                   {registered ? " — Already Registered" : closed ? " — Closed" : ""}
                 </option>
               );

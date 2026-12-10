@@ -3,7 +3,6 @@ import { revalidatePath } from "next/cache";
 import { getCurrentUserContext } from "@/lib/auth/session";
 import { createClient } from "@/lib/supabase/server";
 import { adminRegistrationStatusSchema } from "@/lib/validations/schemas";
-import { sendTransactionalNotification } from "@/lib/services/email";
 
 function escapeCsvCell(value: unknown): string {
   const str = String(value ?? "");
@@ -22,10 +21,9 @@ export async function GET(request: NextRequest) {
     .from("registrations")
     .select(
       `
-      id, status, participation_type, checked_in_at, created_at,
-      participant:participants(registration_code, full_name, email, mobile, college, department, academic_year, city),
-      event:events(title, slug),
-      team:teams(name, team_code)
+      id, event_slug, event_title, event_registration_code,
+      participation_type, team_name, team_code, status, checked_in_at, created_at,
+      participant:participants(registration_code, full_name, email, mobile, college, department, academic_year, city)
     `
     )
     .order("created_at", { ascending: false });
@@ -37,7 +35,8 @@ export async function GET(request: NextRequest) {
   const format = request.nextUrl.searchParams.get("format");
   if (format === "csv") {
     const header = [
-      "Registration ID",
+      "Participant ID",
+      "Event Registration ID",
       "Full Name",
       "Email",
       "Mobile",
@@ -55,10 +54,9 @@ export async function GET(request: NextRequest) {
 
     const lines = (data ?? []).map((r) => {
       const p = r.participant as unknown as Record<string, string>;
-      const e = r.event as unknown as Record<string, string>;
-      const t = r.team as unknown as Record<string, string> | null;
       return [
         p?.registration_code,
+        r.event_registration_code,
         p?.full_name,
         p?.email,
         p?.mobile,
@@ -66,9 +64,9 @@ export async function GET(request: NextRequest) {
         p?.department,
         p?.academic_year,
         p?.city,
-        e?.title,
+        r.event_title,
         r.participation_type,
-        t ? `${t.name} (${t.team_code})` : "",
+        r.team_name ? `${r.team_name} (${r.team_code})` : "",
         r.status,
         r.checked_in_at ?? "",
         r.created_at,
@@ -115,25 +113,8 @@ export async function PATCH(request: NextRequest) {
     return NextResponse.json({ error: error.message }, { status: 400 });
   }
 
-  const updated = data as {
-    registration_id: string;
-    status: string;
-    email: string;
-    full_name: string;
-    registration_code: string;
-    event_title: string;
-  };
-
-  await sendTransactionalNotification({
-    to: updated.email,
-    type: "registration_status",
-    subject: `TECHITHON'27 Registration Update (${updated.registration_code}): ${updated.status.toUpperCase()}`,
-    html: `<p>Hello ${updated.full_name}, your registration (${updated.registration_code}) for <strong>${updated.event_title}</strong> is now <strong>${updated.status.toUpperCase()}</strong>.</p>`,
-    plainText: `Hello ${updated.full_name}, your registration (${updated.registration_code}) for ${updated.event_title} is now ${updated.status.toUpperCase()}.`,
-  });
-
   revalidatePath("/admin");
   revalidatePath("/dashboard");
 
-  return NextResponse.json({ result: updated });
+  return NextResponse.json({ result: data });
 }

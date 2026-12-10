@@ -20,43 +20,38 @@ export function LeaderboardClient({
   games: GameRow[];
 }) {
   const [tab, setTab] = useState<"overall" | "daily_challenge" | "game">("overall");
-  const [selectedGameId, setSelectedGameId] = useState<string>(games[0]?.id ?? "");
+  const [selectedGameSlug, setSelectedGameSlug] = useState<string>(games[0]?.slug ?? "");
   const [search, setSearch] = useState("");
-  const [overall, setOverall] = useState(initialOverall);
-  const [daily, setDaily] = useState(initialDaily);
-  const [gameEntries, setGameEntries] = useState(initialGameEntries);
+  const [rawScores, setRawScores] = useState<LeaderboardRow[] | null>(null);
 
   useEffect(() => {
     const supabase = createClient();
     const channel = supabase
-      .channel("live-leaderboard")
+      .channel("live-user-scores")
       .on(
         "postgres_changes",
-        { event: "*", schema: "public", table: "leaderboard_entries" },
+        { event: "*", schema: "public", table: "user_game_scores" },
         async () => {
-          const [ov, dy, gm] = await Promise.all([
-            supabase
-              .from("leaderboard_entries")
-              .select("*")
-              .eq("scope", "overall")
-              .order("points", { ascending: false })
-              .limit(100),
-            supabase
-              .from("leaderboard_entries")
-              .select("*")
-              .eq("scope", "daily_challenge")
-              .order("points", { ascending: false })
-              .limit(100),
-            supabase
-              .from("leaderboard_entries")
-              .select("*")
-              .eq("scope", "game")
-              .order("points", { ascending: false })
-              .limit(200),
-          ]);
-          if (ov.data) setOverall(ov.data);
-          if (dy.data) setDaily(dy.data);
-          if (gm.data) setGameEntries(gm.data);
+          const { data } = await supabase
+            .from("user_game_scores")
+            .select("*")
+            .order("best_score", { ascending: false })
+            .limit(200);
+          if (data) {
+            setRawScores(
+              data.map((r) => ({
+                id: r.id,
+                user_id: r.user_id,
+                display_name: r.display_name,
+                registration_code: r.registration_code,
+                game_slug: r.game_slug,
+                game_title: r.game_title,
+                game_type: r.game_type,
+                points: r.best_score,
+                achievement: r.game_title,
+              }))
+            );
+          }
         }
       )
       .subscribe();
@@ -67,12 +62,39 @@ export function LeaderboardClient({
   }, []);
 
   const rows = useMemo(() => {
-    const base =
-      tab === "overall"
-        ? overall
-        : tab === "daily_challenge"
-          ? daily
-          : gameEntries.filter((e) => !selectedGameId || e.game_id === selectedGameId);
+    const source = rawScores ?? initialGameEntries;
+
+    let base: LeaderboardRow[];
+    if (tab === "overall") {
+      if (!rawScores) {
+        base = initialOverall;
+      } else {
+        const byUser = new Map<string, LeaderboardRow>();
+        for (const r of rawScores) {
+          const existing = byUser.get(r.user_id);
+          if (existing) {
+            existing.points += r.points;
+          } else {
+            byUser.set(r.user_id, {
+              ...r,
+              id: r.user_id,
+              game_slug: "overall",
+              achievement: "Verified TECHITHON'27 Challenger",
+            });
+          }
+        }
+        base = Array.from(byUser.values());
+      }
+    } else if (tab === "daily_challenge") {
+      base = rawScores
+        ? source.filter((e) => e.game_slug === "daily-challenge")
+        : initialDaily;
+    } else {
+      base = source.filter(
+        (e) => !selectedGameSlug || e.game_slug === selectedGameSlug
+      );
+    }
+
     const q = search.trim().toLowerCase();
     return base
       .filter((r) => {
@@ -84,7 +106,7 @@ export function LeaderboardClient({
         );
       })
       .sort((a, b) => b.points - a.points);
-  }, [tab, overall, daily, gameEntries, selectedGameId, search]);
+  }, [tab, rawScores, initialOverall, initialDaily, initialGameEntries, selectedGameSlug, search]);
 
   return (
     <div className="space-y-6">
@@ -128,12 +150,12 @@ export function LeaderboardClient({
         <div className="flex flex-wrap items-center gap-3">
           {tab === "game" && (
             <select
-              value={selectedGameId}
-              onChange={(e) => setSelectedGameId(e.target.value)}
+              value={selectedGameSlug}
+              onChange={(e) => setSelectedGameSlug(e.target.value)}
               className="h-9 rounded-md border border-[#CBD5E1] bg-[#FFFFFF] px-3 text-xs text-[#172554]"
             >
               {games.map((g) => (
-                <option key={g.id} value={g.id}>
+                <option key={g.id} value={g.slug}>
                   {g.title}
                 </option>
               ))}
@@ -153,7 +175,7 @@ export function LeaderboardClient({
           </div>
           <Badge
             variant="outline"
-            className="rounded border-[#CBD5E1] bg-[#F8FAFC] text-[#172554] font-mono text-[10px]"
+            className="rounded border-emerald-200 bg-emerald-50 text-emerald-700 font-mono text-[10px]"
           >
             <Radio className="mr-1 size-3" aria-hidden="true" />
             LIVE
@@ -164,8 +186,8 @@ export function LeaderboardClient({
       {rows.length === 0 ? (
         <EmptyState
           icon={Trophy}
-          title="No leaderboard entries match yet"
-          description="Complete any online game or challenge to publish your official verified score."
+          title="No leaderboard entries yet"
+          description="Sign in with Google and complete any ranked online challenge to publish your verified score."
           actionLabel="Play Arena Games"
           actionHref="/games"
         />
@@ -177,8 +199,8 @@ export function LeaderboardClient({
                 <tr>
                   <th className="px-5 py-3.5">Rank</th>
                   <th className="px-5 py-3.5">Participant</th>
-                  <th className="px-5 py-3.5">Registration ID</th>
-                  <th className="px-5 py-3.5">Achievement / Track</th>
+                  <th className="px-5 py-3.5">Pass ID</th>
+                  <th className="px-5 py-3.5">Track</th>
                   <th className="px-5 py-3.5 text-right">Points</th>
                 </tr>
               </thead>
@@ -191,7 +213,7 @@ export function LeaderboardClient({
                           idx === 0
                             ? "bg-[#172554] text-[#FFFFFF]"
                             : idx < 3
-                              ? "border border-[#172554] bg-[#F8FAFC] text-[#172554]"
+                              ? "border border-[#2563EB] bg-blue-50 text-[#1E40AF]"
                               : "text-[#64748B]"
                         }`}
                       >
@@ -206,7 +228,7 @@ export function LeaderboardClient({
                     </td>
                     <td className="px-5 py-3.5 text-xs text-[#64748B]">
                       <span className="inline-flex items-center gap-1.5">
-                        <Medal className="size-3.5 text-[#172554]" aria-hidden="true" />
+                        <Medal className="size-3.5 text-[#2563EB]" aria-hidden="true" />
                         {entry.achievement || "TECHITHON'27 Competitor"}
                       </span>
                     </td>

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { registrationSchema } from "@/lib/validations/schemas";
 import { checkRateLimit } from "@/lib/utils/rate-limit";
+import { FESTIVAL_EVENTS } from "@/config/festival";
 import {
   buildRegistrationEmailHtml,
   sendTransactionalNotification,
@@ -39,18 +40,44 @@ export async function POST(request: NextRequest) {
     }
 
     const input = parsed.data;
+    const eventDef = FESTIVAL_EVENTS.find((e) => e.slug === input.eventSlug);
+    if (!eventDef || !eventDef.is_registration_open) {
+      return NextResponse.json(
+        { error: "Selected event is unavailable or registration is closed." },
+        { status: 400 }
+      );
+    }
 
-    // Fetch event title for confirmation email
-    const { data: eventRow } = await supabase
-      .from("events")
-      .select("title")
-      .eq("id", input.eventId)
-      .maybeSingle();
+    if (eventDef.participation_mode === "individual" && input.participationType !== "individual") {
+      return NextResponse.json(
+        { error: "This event only permits individual participation." },
+        { status: 400 }
+      );
+    }
+    if (eventDef.participation_mode === "team" && input.participationType !== "team") {
+      return NextResponse.json(
+        { error: "This event only permits team participation." },
+        { status: 400 }
+      );
+    }
+
+    if (input.participationType === "team") {
+      const totalSize = 1 + (input.teamMembers?.length ?? 0);
+      if (totalSize < eventDef.min_team_size || totalSize > eventDef.max_team_size) {
+        return NextResponse.json(
+          {
+            error: `Team size must be between ${eventDef.min_team_size} and ${eventDef.max_team_size} members (including you).`,
+          },
+          { status: 400 }
+        );
+      }
+    }
 
     const { data: rpcResult, error: rpcError } = await supabase.rpc(
       "register_for_event",
       {
-        p_event_id: input.eventId,
+        p_event_slug: eventDef.slug,
+        p_event_title: eventDef.title,
         p_full_name: input.fullName,
         p_email: input.email,
         p_mobile: input.mobile,
@@ -62,6 +89,7 @@ export async function POST(request: NextRequest) {
         p_team_name: input.teamName ?? undefined,
         p_team_members: (input.teamMembers ?? []) as unknown as Json,
         p_custom_answers: (input.customAnswers ?? {}) as unknown as Json,
+        p_capacity: eventDef.capacity,
       }
     );
 
@@ -73,40 +101,36 @@ export async function POST(request: NextRequest) {
       registration_id: string;
       participant_id: string;
       registration_code: string;
+      event_registration_code: string;
       qr_token: string;
       status: string;
       team_code: string | null;
     };
 
-    const eventTitle = eventRow?.title ?? "TECHITHON'27 Event";
-
-    // Send confirmation email & log notification
     await sendTransactionalNotification({
-      userId,
       to: input.email,
-      type: "registration_confirmation",
-      subject: `TECHITHON'27 Registration Received — ${result.registration_code}`,
+      subject: `TECHITHON'27 Registration Received — ${result.event_registration_code}`,
       html: buildRegistrationEmailHtml({
         fullName: input.fullName,
         registrationCode: result.registration_code,
-        eventTitle,
+        eventRegistrationCode: result.event_registration_code,
+        eventTitle: eventDef.title,
         participationType: input.participationType,
         teamName: input.teamName,
         status: result.status,
       }),
-      plainText: `Hello ${input.fullName}, your registration for ${eventTitle} is recorded. Unique Registration ID: ${result.registration_code}. Status: ${result.status}.`,
+      plainText: `Hello ${input.fullName}, your registration for ${eventDef.title} is recorded. Participant ID: ${result.registration_code} | Registration ID: ${result.event_registration_code}. Status: ${result.status}.`,
     });
 
     return NextResponse.json({
-      success: true,
       registration: {
         ...result,
-        event_title: eventTitle,
+        event_title: eventDef.title,
       },
     });
   } catch {
     return NextResponse.json(
-      { error: "Unable to process registration request" },
+      { error: "Failed to process registration request" },
       { status: 500 }
     );
   }

@@ -50,26 +50,21 @@ export function CountdownSection({ festival }: { festival: FestivalInfoSetting }
   ];
 
   return (
-    <section className="border-b border-[#E5E7EB] bg-[#F8FAFC] py-12">
+    <section className="border-b border-[#E5E7EB] bg-[#F8FAFC] py-10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="minimal-card flex flex-col items-center justify-between gap-8 rounded-lg bg-[#FFFFFF] p-6 sm:p-8 lg:flex-row">
+        <div className="rounded-xl bg-gradient-to-r from-[#172554] via-[#1E3A8A] to-[#172554] p-6 sm:p-8 flex flex-col items-center justify-between gap-8 lg:flex-row text-white shadow-lg shadow-blue-950/15">
           <div className="space-y-1.5 text-center lg:text-left">
-            <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.2em] text-[#64748B]">
-              <Clock className="size-3.5 text-[#172554]" aria-hidden="true" />
+            <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.2em] text-sky-300">
+              <Clock className="size-3.5 text-sky-300" aria-hidden="true" />
               Festival Countdown
             </div>
-            <h2 className="font-heading text-2xl font-bold text-[#172554] sm:text-3xl">
+            <h2 className="font-heading text-2xl font-bold text-white sm:text-3xl">
               {timeLeft?.expired
                 ? "TECHITHON'27 Schedule Window Reached"
-                : "Counting Down to TECHITHON'27"}
+                : "Counting Down to Ignition"}
             </h2>
-            <p className="text-sm text-[#64748B]">
+            <p className="text-sm text-slate-300">
               {festival.date_display}
-              {!festival.is_date_confirmed && (
-                <span className="ml-2 font-mono text-[11px] text-[#64748B]">
-                  (Configurable placeholder — official dates announced by Atharva University)
-                </span>
-              )}
             </p>
           </div>
 
@@ -77,12 +72,12 @@ export function CountdownSection({ festival }: { festival: FestivalInfoSetting }
             {blocks.map((block) => (
               <div
                 key={block.label}
-                className="flex min-w-[68px] flex-col items-center rounded-md border border-[#CBD5E1] bg-[#F8FAFC] px-3 py-3.5 sm:min-w-[92px] sm:px-5"
+                className="flex min-w-[68px] flex-col items-center rounded-lg border border-white/15 bg-white/10 backdrop-blur px-3 py-3.5 sm:min-w-[92px] sm:px-5"
               >
-                <span className="font-mono text-2xl font-bold tabular-nums text-[#172554] sm:text-4xl">
+                <span className="font-mono text-2xl font-bold tabular-nums text-sky-300 sm:text-4xl">
                   {block.value}
                 </span>
-                <span className="mt-1 text-[10px] font-mono uppercase tracking-widest text-[#64748B]">
+                <span className="mt-1 text-[10px] font-mono uppercase tracking-widest text-slate-200">
                   {block.label}
                 </span>
               </div>

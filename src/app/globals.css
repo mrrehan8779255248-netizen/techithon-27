@@ -46,12 +46,12 @@
   --secondary-foreground: #172554;
   --muted: #f1f5f9;
   --muted-foreground: #64748b;
-  --accent: #f1f5f9;
-  --accent-foreground: #172554;
+  --accent: #eff6ff;
+  --accent-foreground: #1d4ed8;
   --destructive: #b91c1c;
   --border: #e5e7eb;
   --input: #cbd5e1;
-  --ring: #172554;
+  --ring: #2563eb;
   --radius: 0.5rem;
 }
 
@@ -66,7 +66,7 @@
   }
 
   body {
-    @apply bg-[#FFFFFF] text-[#172554] selection:bg-[#172554] selection:text-[#FFFFFF];
+    @apply bg-[#FFFFFF] text-[#172554] selection:bg-[#2563EB] selection:text-[#FFFFFF];
   }
 
   h1,
@@ -85,20 +85,23 @@
   }
 }
 
-/* Subtle architectural grid for hero and editorial headers */
+/* Crisp architectural grid with subtle sapphire/sky radial ambiance */
 .minimal-grid-bg {
   background-color: #ffffff;
   background-image:
+    radial-gradient(circle at 12% 20%, rgba(37, 99, 235, 0.08), transparent 42%),
+    radial-gradient(circle at 88% 18%, rgba(14, 165, 233, 0.1), transparent 40%),
+    radial-gradient(circle at 72% 85%, rgba(79, 70, 229, 0.06), transparent 44%),
     linear-gradient(to right, rgba(203, 213, 225, 0.35) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(203, 213, 225, 0.35) 1px, transparent 1px);
-  background-size: 48px 48px;
+  background-size: 100% 100%, 100% 100%, 100% 100%, 48px 48px, 48px 48px;
 }
 
 /* Standard clean surface card */
 .minimal-card {
   background-color: #ffffff;
   border: 1px solid #e5e7eb;
-  box-shadow: 0 1px 2px 0 rgba(23, 37, 84, 0.04);
+  box-shadow: 0 1px 3px 0 rgba(23, 37, 84, 0.05);
 }
 
 .minimal-card-hover {
@@ -109,7 +112,27 @@
 }
 
 .minimal-card-hover:hover {
-  border-color: #172554;
-  box-shadow: 0 8px 24px -8px rgba(23, 37, 84, 0.12);
-  transform: translateY(-1px);
+  border-color: #2563eb;
+  box-shadow: 0 12px 28px -10px rgba(37, 99, 235, 0.18);
+  transform: translateY(-2px);
+}
+
+@keyframes pulse-orbit {
+  0%,
+  100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-6px) scale(1.015);
+  }
+}
+
+.animate-float-slow {
+  animation: pulse-orbit 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow {
+    animation: none;
+  }
 }

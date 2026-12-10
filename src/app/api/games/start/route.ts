@@ -1,6 +1,12 @@
+import { randomUUID } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { checkRateLimit } from "@/lib/utils/rate-limit";
+import { FESTIVAL_GAMES } from "@/config/festival";
+import {
+  SERVER_GAME_QUESTIONS,
+  signAttemptToken,
+} from "@/lib/server/game-catalog";
 
 export async function POST(request: NextRequest) {
   try {
@@ -24,19 +30,57 @@ export async function POST(request: NextRequest) {
     }
 
     const body = (await request.json()) as { gameSlug?: string };
-    if (!body.gameSlug || typeof body.gameSlug !== "string") {
-      return NextResponse.json({ error: "gameSlug is required" }, { status: 400 });
+    const game = FESTIVAL_GAMES.find((g) => g.slug === body.gameSlug);
+    if (!game) {
+      return NextResponse.json({ error: "Game not found" }, { status: 400 });
     }
 
-    const { data, error } = await supabase.rpc("start_game_attempt", {
-      p_game_slug: body.gameSlug,
+    const pool = SERVER_GAME_QUESTIONS[game.slug] ?? [];
+    const attemptId = randomUUID();
+    const now = Date.now();
+    const expiresAtMs = now + game.time_limit_seconds * 1000;
+
+    const sanitizedQuestions = pool.map((q) => ({
+      id: q.id,
+      difficulty: q.difficulty,
+      prompt: q.prompt,
+      question_type: q.question_type,
+      options: q.options,
+      sample_cases: q.sample_cases,
+      starter_code: q.starter_code,
+      points: q.points,
+    }));
+
+    const signedCookie = signAttemptToken({
+      attemptId,
+      userId,
+      gameSlug: game.slug,
+      startedAt: now,
+      expiresAt: expiresAtMs,
+      questionIds: pool.map((q) => q.id),
     });
 
-    if (error) {
-      return NextResponse.json({ error: error.message }, { status: 400 });
-    }
+    const response = NextResponse.json({
+      attempt: {
+        attempt_id: attemptId,
+        game_slug: game.slug,
+        game_type: game.game_type,
+        time_limit_seconds: game.time_limit_seconds,
+        max_points: game.max_points,
+        expires_at: new Date(expiresAtMs).toISOString(),
+        questions: sanitizedQuestions,
+      },
+    });
 
-    return NextResponse.json({ attempt: data });
+    response.cookies.set("t27_game_attempt", signedCookie, {
+      httpOnly: true,
+      sameSite: "lax",
+      secure: process.env.NODE_ENV === "production",
+      path: "/",
+      maxAge: game.time_limit_seconds + 60,
+    });
+
+    return response;
   } catch {
     return NextResponse.json(
       { error: "Failed to initialize game attempt" },

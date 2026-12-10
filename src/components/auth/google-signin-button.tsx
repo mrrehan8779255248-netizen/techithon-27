@@ -1,8 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { createClient } from "@/lib/supabase/client";
-import { Button } from "@/components/ui/button";
 import { Loader2, ShieldCheck } from "lucide-react";
 
 interface GoogleSignInButtonProps {
@@ -17,47 +15,18 @@ export function GoogleSignInButton({
   className,
 }: GoogleSignInButtonProps) {
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  async function handleGoogleLogin() {
-    setLoading(true);
-    setError(null);
-    try {
-      const supabase = createClient();
-      const safeNext =
-        nextPath.startsWith("/") && !nextPath.startsWith("//")
-          ? nextPath
-          : "/dashboard";
-      const redirectTo = `${window.location.origin}/auth/callback?next=${encodeURIComponent(safeNext)}`;
-
-      const { error: oauthError } = await supabase.auth.signInWithOAuth({
-        provider: "google",
-        options: {
-          redirectTo,
-          queryParams: {
-            access_type: "offline",
-            prompt: "select_account",
-          },
-        },
-      });
-
-      if (oauthError) {
-        setError(oauthError.message);
-        setLoading(false);
-      }
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to initiate Google OAuth 2.0");
-      setLoading(false);
-    }
-  }
+  const safeNext =
+    nextPath.startsWith("/") && !nextPath.startsWith("//")
+      ? nextPath
+      : "/dashboard";
+  const oauthHref = `/api/auth/google?next=${encodeURIComponent(safeNext)}`;
 
   return (
     <div className="space-y-3">
-      <Button
-        type="button"
-        onClick={handleGoogleLogin}
-        disabled={loading}
-        className={`h-11 w-full rounded-md bg-[#172554] text-[#FFFFFF] font-semibold hover:bg-[#172554]/90 transition cursor-pointer ${className ?? ""}`}
+      <a
+        href={oauthHref}
+        onClick={() => setLoading(true)}
+        className={`inline-flex h-11 w-full items-center justify-center rounded-md bg-gradient-to-r from-[#172554] via-[#1E3A8A] to-[#2563EB] text-sm text-[#FFFFFF] font-semibold shadow-sm hover:opacity-95 transition ${className ?? ""}`}
       >
         {loading ? (
           <Loader2 className="mr-2 size-4 animate-spin" aria-hidden="true" />
@@ -70,21 +39,12 @@ export function GoogleSignInButton({
           </svg>
         )}
         {loading ? "Redirecting to Google..." : label}
-      </Button>
+      </a>
 
       <div className="flex items-center justify-center gap-1.5 text-xs text-[#64748B]">
-        <ShieldCheck className="size-3.5 text-[#172554]" aria-hidden="true" />
-        <span>Secured via OAuth 2.0 Authorization Code Flow + PKCE</span>
+        <ShieldCheck className="size-3.5 text-[#2563EB]" aria-hidden="true" />
+        <span>OAuth 2.0 Authorization Code Flow + PKCE</span>
       </div>
-
-      {error && (
-        <div
-          role="alert"
-          className="rounded-md border border-[#FCA5A5] bg-[#FEF2F2] px-3 py-2 text-xs text-[#B91C1C]"
-        >
-          {error}
-        </div>
-      )}
     </div>
   );
 }

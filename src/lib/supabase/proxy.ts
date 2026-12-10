@@ -3,6 +3,20 @@ import { NextResponse, type NextRequest } from "next/server";
 import type { Database } from "@/types/database";
 
 export async function updateSession(request: NextRequest) {
+  const pathname = request.nextUrl.pathname;
+
+  // Intercept Google OAuth redirects returning to "/" with ?code=...&state=...
+  if (
+    pathname === "/" &&
+    request.cookies.has("t27_oauth_state") &&
+    (request.nextUrl.searchParams.has("code") ||
+      request.nextUrl.searchParams.has("error"))
+  ) {
+    const callbackUrl = request.nextUrl.clone();
+    callbackUrl.pathname = "/api/auth/google/callback";
+    return NextResponse.redirect(callbackUrl);
+  }
+
   let supabaseResponse = NextResponse.next({ request });
 
   const supabase = createServerClient<Database>(
@@ -33,7 +47,6 @@ export async function updateSession(request: NextRequest) {
   const { data } = await supabase.auth.getClaims();
   const userId = data?.claims?.sub;
 
-  const pathname = request.nextUrl.pathname;
   const isProtected =
     pathname.startsWith("/dashboard") ||
     pathname.startsWith("/register") ||

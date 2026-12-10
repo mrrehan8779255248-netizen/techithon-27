@@ -27,14 +27,14 @@ async function RegisterContent({
   const [settings, events] = await Promise.all([getSiteSettings(), getEvents()]);
 
   const supabase = await createClient();
-  let existingEventIds: string[] = [];
+  let existingEventSlugs: string[] = [];
   if (ctx.participant) {
     const { data: regs } = await supabase
       .from("registrations")
-      .select("event_id, status")
+      .select("event_slug, status")
       .eq("participant_id", ctx.participant.id)
       .in("status", ["pending", "confirmed", "waitlisted"]);
-    existingEventIds = (regs ?? []).map((r) => r.event_id);
+    existingEventSlugs = (regs ?? []).map((r) => r.event_slug);
   }
 
   return (
@@ -45,7 +45,7 @@ async function RegisterContent({
       participant={ctx.participant}
       defaultEmail={ctx.email}
       initialEventSlug={params.event}
-      existingEventIds={existingEventIds}
+      existingEventSlugs={existingEventSlugs}
     />
   );
 }
@@ -63,7 +63,7 @@ export default async function RegisterPage(props: {
           <div className="space-y-3">
             <Badge
               variant="outline"
-              className="rounded border-[#CBD5E1] bg-[#FFFFFF] text-[#172554] font-mono text-[11px]"
+              className="rounded border-blue-200 bg-blue-50 text-[#1E40AF] font-mono text-[11px]"
             >
               GOOGLE OAUTH VERIFIED REGISTRATION
             </Badge>
@@ -76,7 +76,11 @@ export default async function RegisterPage(props: {
               <code className="rounded bg-[#FFFFFF] px-1.5 py-0.5 font-mono text-xs text-[#172554] border border-[#E5E7EB]">
                 TECH27-XXXXXX
               </code>{" "}
-              pass and event registration reference.
+              pass and{" "}
+              <code className="rounded bg-[#FFFFFF] px-1.5 py-0.5 font-mono text-xs text-[#172554] border border-[#E5E7EB]">
+                REG27-XXXXXX
+              </code>{" "}
+              registration ID.
             </p>
           </div>
 

@@ -33,7 +33,10 @@ export default async function HomePage() {
     <div className="flex min-h-screen flex-col">
       <SiteHeader />
       <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
-        <HeroSection festival={settings.festival_info} />
+        <HeroSection
+          festival={settings.festival_info}
+          featuredEvents={featuredEvents}
+        />
         <CountdownSection festival={settings.festival_info} />
         <AboutFestivalSection />
         <AboutUniversitySection university={settings.university_info} />

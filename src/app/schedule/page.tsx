@@ -55,7 +55,7 @@ export default async function SchedulePage() {
               <EmptyState
                 icon={Calendar}
                 title="Schedule slots will be published shortly"
-                description="Official session timings and venue allocations will appear here once finalized by the committee."
+                description="Official session timings and venue allocations will appear here once finalized."
                 actionLabel="Browse Events"
                 actionHref="/events"
               />
@@ -63,7 +63,7 @@ export default async function SchedulePage() {
               days.map((day) => (
                 <div key={day} className="space-y-5">
                   <div className="flex items-center gap-3">
-                    <span className="inline-flex h-8 items-center rounded-md bg-[#172554] px-3.5 font-mono text-xs font-bold uppercase tracking-widest text-[#FFFFFF]">
+                    <span className="inline-flex h-8 items-center rounded-md bg-gradient-to-r from-[#172554] to-[#2563EB] px-3.5 font-mono text-xs font-bold uppercase tracking-widest text-[#FFFFFF]">
                       Day 0{day}
                     </span>
                     <div className="h-px flex-1 bg-[#E5E7EB]" />
@@ -83,13 +83,13 @@ export default async function SchedulePage() {
                               {slot.stage && (
                                 <Badge
                                   variant="outline"
-                                  className="rounded border-[#CBD5E1] bg-[#F8FAFC] text-[#172554] font-mono text-[10px]"
+                                  className="rounded border-blue-200 bg-blue-50 text-[#1E40AF] font-mono text-[10px]"
                                 >
                                   {slot.stage}
                                 </Badge>
                               )}
                               <span className="inline-flex items-center gap-1 font-mono text-xs font-medium text-[#172554]">
-                                <Clock className="size-3.5 text-[#64748B]" aria-hidden="true" />
+                                <Clock className="size-3.5 text-[#2563EB]" aria-hidden="true" />
                                 {start.toLocaleTimeString("en-IN", {
                                   hour: "2-digit",
                                   minute: "2-digit",
@@ -115,10 +115,10 @@ export default async function SchedulePage() {
                             </p>
                           </div>
 
-                          {slot.event && (
+                          {slot.event_slug && (
                             <Link
-                              href={`/events/${slot.event.slug}`}
-                              className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-[#CBD5E1] bg-[#FFFFFF] px-4 py-2 text-xs font-semibold text-[#172554] hover:border-[#172554] transition"
+                              href={`/events/${slot.event_slug}`}
+                              className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-[#CBD5E1] bg-[#FFFFFF] px-4 py-2 text-xs font-semibold text-[#172554] hover:border-[#2563EB] hover:text-[#2563EB] transition"
                             >
                               Event Details
                               <ArrowUpRight className="size-3.5" aria-hidden="true" />

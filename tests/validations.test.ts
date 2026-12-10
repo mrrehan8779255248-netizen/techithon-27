@@ -5,7 +5,6 @@ import {
   gameSubmitSchema,
   qrCheckinSchema,
   registrationSchema,
-  winnerCreateSchema,
 } from "@/lib/validations/schemas";
 import { checkRateLimit } from "@/lib/utils/rate-limit";
 
@@ -14,7 +13,7 @@ describe("TECHITHON'27 validation schemas", () => {
 
   it("accepts a valid individual registration", () => {
     const res = registrationSchema.safeParse({
-      eventId: validUuid,
+      eventSlug: "neural-forge-hackathon",
       fullName: "Aarav Kulkarni",
       email: "aarav@atharvauniversity.edu.in",
       mobile: "+91 9876543210",
@@ -30,7 +29,7 @@ describe("TECHITHON'27 validation schemas", () => {
 
   it("rejects team registration without a team name", () => {
     const res = registrationSchema.safeParse({
-      eventId: validUuid,
+      eventSlug: "neural-forge-hackathon",
       fullName: "Aarav Kulkarni",
       email: "aarav@atharvauniversity.edu.in",
       mobile: "9876543210",
@@ -60,7 +59,7 @@ describe("TECHITHON'27 validation schemas", () => {
     expect(
       gameSubmitSchema.safeParse({
         attemptId: validUuid,
-        answers: { q1: "201 Created", moves: 12 },
+        answers: { "qz-1": "201 Created", moves: 12 },
       }).success
     ).toBe(true);
 
@@ -68,22 +67,11 @@ describe("TECHITHON'27 validation schemas", () => {
     expect(qrCheckinSchema.safeParse({ qrToken: validUuid }).success).toBe(true);
   });
 
-  it("validates admin status and winner schemas", () => {
+  it("validates admin registration status schema", () => {
     expect(
       adminRegistrationStatusSchema.safeParse({
         registrationId: validUuid,
         status: "confirmed",
-      }).success
-    ).toBe(true);
-
-    expect(
-      winnerCreateSchema.safeParse({
-        eventId: validUuid,
-        position: 1,
-        winnerDisplayName: "Team Horizon",
-        memberNames: ["Diya", "Rohan"],
-        prizeTitle: "1st Place Trophy",
-        status: "published",
       }).success
     ).toBe(true);
   });

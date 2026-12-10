@@ -13,42 +13,47 @@ import { createClient } from "@/lib/supabase/server";
 import {
   getEventSchedules,
   getLeaderboardEntries,
-  getPublishedAnnouncements,
-  getPublishedWinners,
   getSiteSettings,
 } from "@/lib/services/festival-data";
+import { FESTIVAL_EVENTS } from "@/config/festival";
 import { Badge } from "@/components/ui/badge";
 
 export const metadata: Metadata = {
   title: "Participant Dashboard",
   description:
-    "View your TECHITHON'27 registration ID, QR check-in pass, registered events, schedules, announcements, and game scores.",
+    "View your TECHITHON'27 registration ID, QR check-in pass, registered events, schedules, and game scores.",
 };
 
 async function DashboardContent() {
   const ctx = await requireUserContext("/dashboard");
   const supabase = await createClient();
 
-  const [schedules, announcements, leaderboard, winners, scoresRes, regsRes] =
-    await Promise.all([
-      getEventSchedules(),
-      getPublishedAnnouncements(15),
-      getLeaderboardEntries("overall", 100),
-      getPublishedWinners(),
-      supabase
-        .from("game_scores")
-        .select("id, best_score, total_points, attempts_count, game:games(title, slug, max_points)")
-        .eq("user_id", ctx.userId),
-      ctx.participant
-        ? supabase
-            .from("registrations")
-            .select(
-              "id, status, participation_type, qr_token, checked_in_at, created_at, event:events(id, title, slug, event_date, start_time, end_time, venue), team:teams(id, name, team_code)"
-            )
-            .eq("participant_id", ctx.participant.id)
-            .order("created_at", { ascending: false })
-        : Promise.resolve({ data: [] }),
-    ]);
+  const [schedules, leaderboard, scoresRes, regsRes] = await Promise.all([
+    getEventSchedules(),
+    getLeaderboardEntries("overall", 100),
+    supabase
+      .from("user_game_scores")
+      .select("id, game_slug, game_title, best_score, total_points, attempts_count")
+      .eq("user_id", ctx.userId)
+      .order("best_score", { ascending: false }),
+    supabase
+      .from("registrations")
+      .select(
+        "id, event_slug, event_title, event_registration_code, participation_type, team_name, team_code, status, qr_token, checked_in_at, created_at"
+      )
+      .eq("user_id", ctx.userId)
+      .order("created_at", { ascending: false }),
+  ]);
+
+  const registrations: DashboardRegistrationItem[] = (regsRes.data ?? []).map((r) => {
+    const ev = FESTIVAL_EVENTS.find((e) => e.slug === r.event_slug);
+    return {
+      ...r,
+      event_date: ev?.event_date ?? "2027-02-18",
+      start_time: ev?.start_time ?? "09:00",
+      venue: ev?.venue ?? "Atharva University, Mumbai",
+    };
+  });
 
   const rankIndex = leaderboard.findIndex((entry) => entry.user_id === ctx.userId);
   const overallRank = rankIndex >= 0 ? rankIndex + 1 : null;
@@ -58,13 +63,11 @@ async function DashboardContent() {
     <ParticipantDashboardClient
       profile={ctx.profile}
       participant={ctx.participant}
-      initialRegistrations={(regsRes.data ?? []) as unknown as DashboardRegistrationItem[]}
+      initialRegistrations={registrations}
       schedules={schedules}
-      initialAnnouncements={announcements}
-      gameScores={(scoresRes.data ?? []) as unknown as DashboardGameScoreItem[]}
+      gameScores={(scoresRes.data ?? []) as DashboardGameScoreItem[]}
       overallPoints={overallPoints}
       overallRank={overallRank}
-      winners={winners}
     />
   );
 }
@@ -80,7 +83,7 @@ export default async function DashboardPage() {
           <div className="space-y-2">
             <Badge
               variant="outline"
-              className="rounded border-[#CBD5E1] bg-[#FFFFFF] text-[#172554] font-mono text-[11px]"
+              className="rounded border-blue-200 bg-blue-50 text-[#1E40AF] font-mono text-[11px]"
             >
               PARTICIPANT PORTAL
             </Badge>

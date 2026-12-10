@@ -15,7 +15,7 @@ export function InteractivePreviewSection({
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-12 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="space-y-2">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#64748B]">
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#2563EB]">
               05 · Interactive Activities
             </p>
             <h2 className="font-heading text-3xl font-bold text-[#172554] sm:text-4xl">
@@ -28,7 +28,7 @@ export function InteractivePreviewSection({
           </div>
           <Link
             href="/games"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#172554] underline-offset-4 hover:underline"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2563EB] hover:text-[#172554] transition"
           >
             Enter Game Arena
             <ArrowRight className="size-4" aria-hidden="true" />
@@ -40,7 +40,7 @@ export function InteractivePreviewSection({
           <div className="lg:col-span-7 grid gap-4 sm:grid-cols-2">
             {games.slice(0, 4).map((game) => (
               <Link
-                key={game.id}
+                key={game.slug}
                 href={`/games?play=${game.slug}`}
                 className="minimal-card minimal-card-hover group rounded-lg p-5 flex flex-col justify-between bg-[#FFFFFF]"
               >
@@ -48,15 +48,15 @@ export function InteractivePreviewSection({
                   <div className="flex items-center justify-between gap-2 mb-3">
                     <Badge
                       variant="outline"
-                      className="rounded border-[#CBD5E1] bg-[#F8FAFC] text-[#172554] uppercase font-mono text-[10px]"
+                      className="rounded border-blue-200 bg-blue-50 text-[#1D4ED8] uppercase font-mono text-[10px]"
                     >
                       {game.game_type}
                     </Badge>
-                    <span className="font-mono text-xs font-semibold text-[#172554]">
+                    <span className="font-mono text-xs font-semibold text-[#2563EB]">
                       +{game.max_points} pts
                     </span>
                   </div>
-                  <h3 className="font-heading text-lg font-bold text-[#172554] group-hover:underline">
+                  <h3 className="font-heading text-lg font-bold text-[#172554] group-hover:text-[#2563EB] transition">
                     {game.title}
                   </h3>
                   <p className="mt-1.5 text-xs leading-relaxed text-[#64748B] line-clamp-2">
@@ -65,10 +65,10 @@ export function InteractivePreviewSection({
                 </div>
                 <div className="mt-4 flex items-center justify-between border-t border-[#E5E7EB] pt-3 text-[11px] text-[#64748B]">
                   <span className="inline-flex items-center gap-1">
-                    <Lock className="size-3 text-[#172554]" aria-hidden="true" />
+                    <Lock className="size-3 text-emerald-600" aria-hidden="true" />
                     Server-verified
                   </span>
-                  <span className="inline-flex items-center gap-1 font-semibold text-[#172554]">
+                  <span className="inline-flex items-center gap-1 font-semibold text-[#2563EB]">
                     Play <ArrowRight className="size-3" aria-hidden="true" />
                   </span>
                 </div>
@@ -77,10 +77,10 @@ export function InteractivePreviewSection({
 
             <Link
               href="/games?play=daily-challenge"
-              className="sm:col-span-2 minimal-card minimal-card-hover flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-lg border-[#CBD5E1] bg-[#F8FAFC] p-5"
+              className="sm:col-span-2 minimal-card minimal-card-hover flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-lg border-blue-200 bg-gradient-to-r from-blue-50/70 via-[#FFFFFF] to-indigo-50/60 p-5"
             >
               <div className="flex items-start gap-3.5">
-                <div className="inline-flex size-10 shrink-0 items-center justify-center rounded-md border border-[#E5E7EB] bg-[#FFFFFF] text-[#172554]">
+                <div className="inline-flex size-10 shrink-0 items-center justify-center rounded-md border border-blue-200 bg-[#FFFFFF] text-[#2563EB]">
                   <Flame className="size-5" aria-hidden="true" />
                 </div>
                 <div>
@@ -93,7 +93,7 @@ export function InteractivePreviewSection({
                 </div>
               </div>
               <span className="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-[#172554] px-3.5 py-2 text-xs font-semibold text-[#FFFFFF]">
-                <Terminal className="size-3.5" aria-hidden="true" />
+                <Terminal className="size-3.5 text-sky-300" aria-hidden="true" />
                 Attempt Today
               </span>
             </Link>
@@ -104,14 +104,14 @@ export function InteractivePreviewSection({
             <div>
               <div className="flex items-center justify-between mb-5 border-b border-[#E5E7EB] pb-4">
                 <div className="flex items-center gap-2">
-                  <Medal className="size-5 text-[#172554]" aria-hidden="true" />
+                  <Medal className="size-5 text-[#2563EB]" aria-hidden="true" />
                   <h3 className="font-heading text-lg font-bold text-[#172554]">
                     Live Standings
                   </h3>
                 </div>
                 <Badge
                   variant="outline"
-                  className="rounded border-[#CBD5E1] bg-[#F8FAFC] text-[#172554] font-mono text-[10px]"
+                  className="rounded border-emerald-200 bg-emerald-50 text-emerald-700 font-mono text-[10px]"
                 >
                   REALTIME
                 </Badge>
@@ -119,7 +119,7 @@ export function InteractivePreviewSection({
 
               {topLeaderboard.length === 0 ? (
                 <div className="rounded-md border border-dashed border-[#CBD5E1] bg-[#F8FAFC] p-8 text-center space-y-2">
-                  <Gamepad2 className="mx-auto size-8 text-[#64748B]" aria-hidden="true" />
+                  <Gamepad2 className="mx-auto size-8 text-[#2563EB]" aria-hidden="true" />
                   <p className="text-sm font-semibold text-[#172554]">
                     Leaderboard ready for challengers
                   </p>
@@ -139,7 +139,7 @@ export function InteractivePreviewSection({
                           className={`flex size-7 shrink-0 items-center justify-center rounded font-mono text-xs font-bold ${
                             idx === 0
                               ? "bg-[#172554] text-[#FFFFFF]"
-                              : "border border-[#CBD5E1] bg-[#FFFFFF] text-[#172554]"
+                              : "border border-blue-200 bg-blue-50 text-[#1E40AF]"
                           }`}
                         >
                           #{idx + 1}
@@ -153,7 +153,7 @@ export function InteractivePreviewSection({
                           </p>
                         </div>
                       </div>
-                      <span className="font-mono text-sm font-bold text-[#172554]">
+                      <span className="font-mono text-sm font-bold text-[#2563EB]">
                         {entry.points} pts
                       </span>
                     </div>
@@ -165,7 +165,7 @@ export function InteractivePreviewSection({
             <div className="mt-6 pt-4 border-t border-[#E5E7EB]">
               <Link
                 href="/leaderboard"
-                className="flex w-full items-center justify-center gap-2 rounded-md border border-[#CBD5E1] bg-[#FFFFFF] py-2.5 text-xs font-semibold text-[#172554] hover:border-[#172554] hover:bg-[#F8FAFC] transition"
+                className="flex w-full items-center justify-center gap-2 rounded-md border border-[#CBD5E1] bg-[#FFFFFF] py-2.5 text-xs font-semibold text-[#172554] hover:border-[#2563EB] hover:text-[#2563EB] transition"
               >
                 View Full Leaderboard
                 <ArrowRight className="size-3.5" aria-hidden="true" />
