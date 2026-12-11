@@ -84,6 +84,26 @@ export function HeroSection({
         <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
           {/* Left Hero Column — Always visible (never SSR opacity:0) */}
           <div className="lg:col-span-7 space-y-6">
+            <div className="inline-flex flex-wrap items-center gap-4 rounded-xl border border-[#E5E7EB] bg-[#FFFFFF]/95 px-4 py-2.5 shadow-sm">
+              <img
+                src="/images/logos/atharva-university-logo.png"
+                alt="Atharva University, Mumbai Official Logo"
+                fetchPriority="high"
+                width={310}
+                height={112}
+                className="h-11 sm:h-12 w-auto object-contain"
+              />
+              <span className="hidden sm:inline-block h-8 w-px bg-[#E5E7EB]" aria-hidden="true" />
+              <div className="hidden sm:flex flex-col text-left leading-tight">
+                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#64748B]">
+                  Host University
+                </span>
+                <span className="text-xs font-semibold text-[#172554]">
+                  Official Annual Tech Fest
+                </span>
+              </div>
+            </div>
+
             <div className="flex flex-wrap items-center gap-2.5">
               <Badge
                 variant="outline"
@@ -183,11 +203,11 @@ export function HeroSection({
                     </h2>
                   </div>
                   <img
-                    src="/images/logos/atharva-emblem.svg"
+                    src="/images/logos/atharva-crest.png"
                     alt="Atharva University"
-                    width={36}
-                    height={36}
-                    className="size-9 rounded-md"
+                    width={40}
+                    height={40}
+                    className="size-10 object-contain"
                   />
                 </div>
 

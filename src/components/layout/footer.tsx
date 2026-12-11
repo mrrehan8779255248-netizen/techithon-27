@@ -14,6 +14,16 @@ export function Footer({
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-4">
+            <div className="inline-block rounded-lg border border-[#E5E7EB] bg-[#FFFFFF] px-3.5 py-2.5">
+              <img
+                src="/images/logos/atharva-university-logo.png"
+                alt={`${university.name} Official Logo`}
+                loading="lazy"
+                width={260}
+                height={94}
+                className="h-12 w-auto object-contain"
+              />
+            </div>
             <div className="flex items-center gap-3">
               <img
                 src="/images/logos/techithon-mark.svg"

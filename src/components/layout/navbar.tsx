@@ -59,14 +59,23 @@ export function Navbar({ user }: { user: NavUserSummary | null }) {
       </a>
 
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-        <Link href="/" className="flex items-center gap-3 shrink-0 group">
+        <Link href="/" className="flex items-center gap-2.5 shrink-0 group">
+          <img
+            src="/images/logos/atharva-crest.png"
+            alt="Atharva University Logo"
+            fetchPriority="high"
+            width={38}
+            height={38}
+            className="size-9 object-contain transition-transform duration-200 group-hover:scale-[1.03]"
+          />
+          <span className="h-6 w-px bg-[#E5E7EB]" aria-hidden="true" />
           <img
             src="/images/logos/techithon-mark.svg"
             alt="TECHITHON'27 Logo"
             fetchPriority="high"
-            width={36}
-            height={36}
-            className="size-9 rounded-md border border-[#E5E7EB] transition-transform duration-200 group-hover:scale-[1.03]"
+            width={32}
+            height={32}
+            className="size-8 rounded-md border border-[#E5E7EB] transition-transform duration-200 group-hover:scale-[1.03]"
           />
           <div className="flex flex-col leading-none">
             <span className="font-heading text-base font-bold tracking-tight text-[#172554]">

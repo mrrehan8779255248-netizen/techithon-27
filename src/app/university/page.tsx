@@ -30,14 +30,16 @@ export default async function UniversityPage() {
       <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
         <section className="minimal-grid-bg border-b border-[#E5E7EB] py-16 sm:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-6">
-            <div className="flex items-center gap-4">
-              <img
-                src="/images/logos/atharva-emblem.svg"
-                alt={`${university.name} Emblem`}
-                width={56}
-                height={56}
-                className="size-14 rounded-lg"
-              />
+            <div className="space-y-5">
+              <div className="inline-block rounded-xl border border-[#E5E7EB] bg-[#FFFFFF] px-5 py-3.5 shadow-sm">
+                <img
+                  src="/images/logos/atharva-university-logo.png"
+                  alt={`${university.name} Official Logo`}
+                  width={420}
+                  height={152}
+                  className="h-16 sm:h-20 w-auto object-contain"
+                />
+              </div>
               <div>
                 <Badge
                   variant="outline"

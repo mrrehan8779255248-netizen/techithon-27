@@ -22,13 +22,22 @@ async function LoginContent({
 
   return (
     <div className="minimal-card relative w-full max-w-md rounded-lg bg-[#FFFFFF] p-8 shadow-md border-t-4 border-t-[#2563EB]">
-      <div className="mb-6 flex items-center justify-between">
-        <Badge
-          variant="outline"
-          className="rounded border-blue-200 bg-blue-50 text-[#1E40AF] font-mono text-[11px]"
-        >
-          ATHARVA UNIVERSITY · MUMBAI
-        </Badge>
+      <div className="mb-6 flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2.5">
+          <img
+            src="/images/logos/atharva-crest.png"
+            alt="Atharva University Logo"
+            width={28}
+            height={28}
+            className="size-7 object-contain"
+          />
+          <Badge
+            variant="outline"
+            className="rounded border-blue-200 bg-blue-50 text-[#1E40AF] font-mono text-[11px]"
+          >
+            ATHARVA UNIVERSITY · MUMBAI
+          </Badge>
+        </div>
         <Lock className="size-4 text-[#2563EB]" aria-hidden="true" />
       </div>
 

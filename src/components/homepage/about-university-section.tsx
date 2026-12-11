@@ -13,22 +13,23 @@ export function AboutUniversitySection({
         <div className="minimal-card rounded-lg bg-[#FFFFFF] p-8 sm:p-12">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7 space-y-5">
-              <div className="flex items-center gap-3.5">
+              <div className="inline-block rounded-lg border border-[#E5E7EB] bg-[#F8FAFC] px-4 py-3">
                 <img
-                  src="/images/logos/atharva-emblem.svg"
-                  alt={`${university.name} Emblem`}
-                  width={48}
-                  height={48}
-                  className="size-12 rounded-md"
+                  src="/images/logos/atharva-university-logo.png"
+                  alt={`${university.name} Official Logo`}
+                  width={360}
+                  height={130}
+                  className="h-14 sm:h-16 w-auto object-contain"
                 />
-                <div>
-                  <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#64748B]">
-                    02 · Host Institution
-                  </p>
-                  <h2 className="font-heading text-2xl font-bold text-[#172554] sm:text-3xl">
-                    {university.name}, Mumbai
-                  </h2>
-                </div>
+              </div>
+
+              <div>
+                <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#64748B]">
+                  02 · Host Institution
+                </p>
+                <h2 className="mt-1 font-heading text-2xl font-bold text-[#172554] sm:text-3xl">
+                  {university.name}, Mumbai
+                </h2>
               </div>
 
               <p className="text-sm font-semibold text-[#172554]">
