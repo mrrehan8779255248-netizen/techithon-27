@@ -58,30 +58,30 @@ export function Navbar({ user }: { user: NavUserSummary | null }) {
         Skip to main content
       </a>
 
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-        <Link href="/" className="flex items-center gap-2.5 shrink-0 group">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 sm:gap-4 px-4 sm:px-6 lg:px-8">
+        <Link href="/" className="flex items-center gap-2 sm:gap-2.5 shrink-0 group">
           <img
             src="/images/logos/atharva-crest.png"
             alt="Atharva University Logo"
             fetchPriority="high"
             width={38}
             height={38}
-            className="size-9 object-contain transition-transform duration-200 group-hover:scale-[1.03]"
+            className="size-8 sm:size-9 object-contain transition-transform duration-200 group-hover:scale-[1.03]"
           />
-          <span className="h-6 w-px bg-[#E5E7EB]" aria-hidden="true" />
+          <span className="hidden sm:block h-6 w-px bg-[#E5E7EB]" aria-hidden="true" />
           <img
             src="/images/logos/techithon-mark.svg"
             alt="TECHITHON'27 Logo"
             fetchPriority="high"
             width={32}
             height={32}
-            className="size-8 rounded-md border border-[#E5E7EB] transition-transform duration-200 group-hover:scale-[1.03]"
+            className="hidden sm:inline-block size-8 rounded-md border border-[#E5E7EB] transition-transform duration-200 group-hover:scale-[1.03]"
           />
           <div className="flex flex-col leading-none">
-            <span className="font-heading text-base font-bold tracking-tight text-[#172554]">
+            <span className="font-heading text-sm sm:text-base font-bold tracking-tight text-[#172554]">
               TECHITHON&apos;27
             </span>
-            <span className="text-[10px] font-mono uppercase tracking-[0.16em] text-[#64748B]">
+            <span className="text-[9px] sm:text-[10px] font-mono uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[#64748B]">
               Atharva University
             </span>
           </div>
@@ -190,7 +190,7 @@ export function Navbar({ user }: { user: NavUserSummary | null }) {
           ) : (
             <Link
               href="/login"
-              className="inline-flex h-9 items-center gap-1.5 rounded-md border border-[#CBD5E1] bg-[#FFFFFF] px-3.5 text-xs font-medium text-[#172554] hover:bg-[#F8FAFC] transition"
+              className="inline-flex h-9 items-center gap-1.5 rounded-md border border-[#CBD5E1] bg-[#FFFFFF] px-2.5 sm:px-3.5 text-xs font-medium text-[#172554] hover:bg-[#F8FAFC] transition"
             >
               <User className="size-3.5 text-[#64748B]" aria-hidden="true" />
               Login
